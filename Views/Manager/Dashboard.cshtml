@@ -1,0 +1,115 @@
+﻿
+@{
+    ViewBag.Title = "Dashboard";
+    Layout = "~/Views/Shared/ManagerMaster.cshtml";
+}
+
+<style>
+    .dashboard-card {
+        border-radius: 15px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .dashboard-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+    .dashboard-icon {
+        font-size: 45px;
+        opacity: 0.2;
+        position: absolute;
+        right: 15px;
+        bottom: 10px;
+    }
+
+    .dashboard-card h2 {
+        font-weight: bold;
+    }
+</style>
+
+<div class="container-fluid mt-4">
+
+    <h3 class="mb-4 fw-bold text-dark">
+        <i class="fa fa-dashboard me-2"></i> Tour & Travel Dashboard
+    </h3>
+
+    <div class="row g-4">
+
+        <!-- Managers -->
+        <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="card dashboard-card bg-primary text-white p-4">
+                <h6>Total Managers</h6>
+                <h2>@ViewBag.CountManagers</h2>
+                <i class="fa fa-user-tie dashboard-icon"></i>
+            </div>
+        </div>
+
+        <!-- Vendors -->
+        <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="card dashboard-card bg-success text-white p-4">
+                <h6>Total Vendors</h6>
+                <h2>@ViewBag.CountVendors</h2>
+                <i class="fa fa-store dashboard-icon"></i>
+            </div>
+        </div>
+
+        <!-- Users -->
+        <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="card dashboard-card bg-warning text-dark p-4">
+                <h6>Total Users</h6>
+                <h2>@ViewBag.CountUsers</h2>
+                <i class="fa fa-users dashboard-icon"></i>
+            </div>
+        </div>
+
+        <!-- Destinations -->
+        <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="card dashboard-card bg-danger text-white p-4">
+                <h6>Total Destinations</h6>
+                <h2>@ViewBag.CountDestinations</h2>
+                <i class="fa fa-map-marked-alt dashboard-icon"></i>
+            </div>
+        </div>
+
+        <!-- Hotels -->
+        <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="card dashboard-card bg-info text-white p-4">
+                <h6>Total Hotels</h6>
+                <h2>@ViewBag.CountHotels</h2>
+                <i class="fa fa-hotel dashboard-icon"></i>
+            </div>
+        </div>
+
+        <!-- Bookings -->
+        <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="card dashboard-card bg-secondary text-white p-4">
+                <h6>Total Bookings</h6>
+                <h2>@ViewBag.CountBookings</h2>
+                <i class="fa fa-calendar-check dashboard-icon"></i>
+            </div>
+        </div>
+
+        <!-- Queries -->
+        <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="card dashboard-card bg-dark text-white p-4">
+                <h6>Total Queries</h6>
+                <h2>@ViewBag.CountQueries</h2>
+                <i class="fa fa-envelope dashboard-icon"></i>
+            </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="card dashboard-card bg-primary text-white p-4">
+                <h6>Total Feedback</h6>
+                <h2>@ViewBag.CountReviews</h2>
+                <i class="fa fa-star-half-full  dashboard-icon"></i>
+            </div>
+        </div>
+
+    </div>
+</div>

@@ -1,0 +1,38 @@
+﻿@model Tour_Travels.Models.Vendor
+@{
+    ViewBag.Title = "UpdateVendorDetails";
+    Layout = "~/Views/Shared/ManagerMaster.cshtml";
+}
+
+<div class="row">
+    <div class="col-4"></div>
+    <div class="col-4 shadow-sm" style="margin:2%; padding:2%; ">
+        <h3 class="text-success text-center">Update Vendor Details</h3>
+        <hr />
+        @using (Html.BeginForm("UpdateVendorDetails", "Manager", FormMethod.Post))
+        {
+            @Html.Label("Vendor Name");
+            @Html.TextBoxFor(model => model.Vendor_Name, new { @class = "form-control" });
+            @Html.ValidationMessageFor(model => model.Vendor_Name, "", new { style = "color:red" });
+            <br />
+            @Html.Label("Vendor Email");
+            @Html.TextBoxFor(model => model.Vendor_Email, new { @class = "form-control",ReadOnly="true" });
+            @Html.ValidationMessageFor(model => model.Vendor_Email, "", new { style = "color:red" });
+            <br />
+            @Html.Label("Vendor Mobile");
+            @Html.TextBoxFor(model => model.Vendor_Mobile, new { @class = "form-control" });
+            @Html.ValidationMessageFor(model => model.Vendor_Mobile, "", new { style = "color:red" });
+            <br />
+            @Html.Label("Vendor Location");
+            @Html.TextBoxFor(model => model.Vendor_Location, new { @class = "form-control" });
+            @Html.ValidationMessageFor(model => model.Vendor_Location, "", new { style = "color:red" });
+            <br />
+            @Html.Label("Vendor Aadhar");
+            @Html.TextBoxFor(model => model.Vendor_adhar, new { @class = "form-control" });
+            @Html.ValidationMessageFor(model => model.Vendor_adhar, "", new { style = "color:red" });
+            <br />
+            <input type="submit" class="btn" />
+        }
+    </div>
+    <div class="col-4"></div>
+</div>

@@ -1,0 +1,99 @@
+﻿
+@{
+    ViewBag.Title = "RateUs";
+    Layout = "~/Views/Shared/UserMaster.cshtml";
+}
+<style>
+    #s1, #s2, #s3, #s4, #s5 {
+        color: #808080;
+        font-size: 40px;
+        text-align: center;
+        margin: 5px;
+        cursor: pointer;
+    }
+</style>
+
+<div class="" style="padding: 0 10%">
+    <div class="row">
+        <div class="col-sm-2"></div>
+
+        <div class="col-sm-8 shadow-lg rounded-2" style="margin:2% auto;padding:0">
+            <div class="rounded-2" style="background-color:var(--bg-nav);color:white; padding:2%">
+                <h3>Rate Us</h3>
+            </div>
+            <div style="padding:3%">
+                <div class="text-center my-3">
+                    <span class="fa fa-star" id="s1"></span>
+                    <span class="fa fa-star" id="s2"></span>
+                    <span class="fa fa-star" id="s3"></span>
+                    <span class="fa fa-star" id="s4"></span>
+                    <span class="fa fa-star" id="s5"></span>
+                    <br />
+                    <span class="fa fa-star" id="sp1">1</span>
+                    <span class="fa fa-star" id="sp2">2</span>
+                    <span class="fa fa-star" id="sp3">3</span>
+                    <span class="fa fa-star" id="sp4">4</span>
+                    <span class="fa fa-star" id="sp5">5</span>
+                </div>
+                <textarea rows="4" class="form-control my-4" id="msg" placeholder="write here your feedback"></textarea>
+                <button class="btn w-100" id="btnsubmit">Rate Now</button>
+            </div>
+        </div>
+        <div class="col-sm-2"></div>
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        var star = "";
+        $("#sp1,#sp2,#sp3,#sp4,#sp5").hide();
+        $("#s1").click(function () {
+            star = $("#sp1").text();
+            $("#s1").css("color", "gold");
+            $("#s2,#s3,#s4,#s5").css("color", "#808080");
+        });
+        $("#s2").click(function () {
+            star = $("#sp2").text();
+            $("#s1,#s2").css("color", "gold");
+            $("#s3,#s4,#s5").css("color", "#808080");
+        });
+        $("#s3").click(function () {
+            star = $("#sp3").text();
+            $("#s1,#s2,#s3").css("color", "gold");
+            $("#s4,#s5").css("color", "#808080");
+        });
+        $("#s4").click(function () {
+            star = $("#sp4").text();
+            $("#s1,#s2,#s3,#s4").css("color", "gold");
+            $("#s5").css("color", "#808080");
+        });
+        $("#s5").click(function () {
+            star = $("#sp5").text();
+            $("#s1,#s2,#s3,#s4,#s5").css("color", "gold");
+        });
+
+        $("#btnsubmit").click(function () {
+            var msg = $("#msg").val();
+            if (star == "") {
+                alert("Please select star rating");
+            }
+            else if (msg.trim() == "") {
+                alert("Please enter your feedback");
+            }
+            else {
+                $.ajax({
+                    url: '/User/RateUs',
+                    type: 'POST',
+                    data: { star: star, msg: msg },
+                    success: function (response) {
+                        alert(response);
+                        $("#msg").val(""); 
+                    },
+                    error: function () {
+                        alert("Error in submitting rating. Please try again.");
+                    }
+                });
+            }
+        });
+    })
+</script>
+

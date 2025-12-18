@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="~/Content/Site.css" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/jquery-3.7.0.js"></script>
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <nav class="position-sticky top-0" style="z-index:999">
+        <div class="logo">
+            <h4><span class="fa fa-plane"></span> Tour n Travels</h4>
+        </div>
+
+
+
+        <ul class="menu ">
+            <li><a href="/" class="nav-link">Home</a></li>
+            <li><a href="/Home/Tours" class="nav-link">Tour Packages</a></li>
+            <li><a href="/Home/Destinations" class="nav-link">Destinations</a></li>
+            <li><a href="/Home/Hotels" class="nav-link">Hotels</a></li>
+            <li><a href="/Home/Gallery" class="nav-link">Gallery</a></li>
+            <li><a href="/Home/About" class="nav-link">About Us</a></li>
+            <li><a href="/Home/Contact" class="nav-link">Contact Us</a></li>
+        </ul>
+        <div class="d-flex gap-4" style="font-size:25px">
+            <a class="nav-link " href="/User/MyBookings"><span class="fa fa-shopping-bag "></span></a>
+            <a class="nav-link " href="/User/Profile"><span class="fa fa-user-circle-o "></span></a>
+        </div>
+        <!-- ✅ EXTRA: Hamburger Button (mobile) -->
+        <button class="menu-toggle">
+            <i class="fa fa-bars"></i>
+        </button>
+    </nav>
+    <!-- ✅ jQuery Code for Hamburger + Slide Menu -->
+    <script>
+        $(document).ready(function () {
+            $(".menu-toggle").on("click", function () {
+                $(".menu").toggleClass("show");
+
+                // icon change: bars <-> times
+                $(this).find("i").toggleClass("fa-bars fa-times");
+            });
+
+            // jab menu link pe click ho, mobile me menu band ho jaye
+            $(".menu a").on("click", function () {
+                if ($(window).width() <= 768) {
+                    $(".menu").removeClass("show");
+                    $(".menu-toggle i").removeClass("fa-times").addClass("fa-bars");
+                }
+            });
+
+            // window resize hone par safety: desktop pe menu visible & icon reset
+            $(window).on("resize", function () {
+                if ($(this).width() > 768) {
+                    $(".menu").removeClass("show");
+                    $(".menu-toggle i").removeClass("fa-times").addClass("fa-bars");
+                }
+            });
+        });
+    </script>
+    <div>
+        @RenderBody()
+    </div>
+    @*code for footer*@
+    <footer style="color: white; background: #192b27; padding: 10px; margin-top:80px" class="">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div class="logo-footer"><img src="~/Content/opentrip.png" alt="opentrip" height="50" width="200" /></div>
+            <div>
+                <p><span class="fa fa-phone mx-2 fa-1x"></span>need help? Call us <span style="color:var(--hover-color); font-size:22px; font-weight:600">1-800-222-8888</span></p>
+            </div>
+        </div>
+        <hr style="background-color:var(--hover-color)" class="container my-2" />
+        <div class="container" style="font-size:14px">
+            <div class="row">
+                <div class="col-sm-4">
+                    <h5 class="my-3">Contact us</h5>
+                    <p class="my-1"><span class="fa fa-home mx-2"></span>1/20 Aliganj Sector G,Lucknow Uttar Pradesh 262006.</p>
+                    <p class="my-1"><span class="fa fa-clock-o mx-2"></span>24x7 Service Open.</p>
+                    <p class="my-1"><span class="fa fa-envelope-o mx-2"></span>support@opentrip.com.</p>
+                    <h6  class="my-2">Follow us on</h6>
+                    <p class="d-flex my-2 text-center" style="gap:20px; color:var(--hover-color)">
+                        <a href="" class="nav-link" style="color:var(--hover-color)"><span class="fa fa-instagram fa-2x"></span></a>
+                        <a href="" class="nav-link" style="color:var(--hover-color)"><span class="fa fa-youtube-play fa-2x"></span></a>
+                        <a href="" class="nav-link" style="color:var(--hover-color)"><span class="fa fa-facebook fa-2x"></span></a>
+                        <a href="" class="nav-link" style="color:var(--hover-color)"><span class="fa fa-twitter fa-2x"></span></a>
+                    </p>
+                </div>
+                <div class="col-sm-2">
+                    <h5 class="my-3">Support</h5>
+                    <a href="" class="nav-link">Forum Support</a>
+                    <a href="" class="nav-link">Help Center</a>
+                    <a href="" class="nav-link">How it works</a>
+                    <a href="" class="nav-link">Privacy</a>
+                    <a href="" class="nav-link">Faqs</a>
+                </div>
+                <div class="col-sm-2">
+                    <h5 class="my-3">Company</h5>
+                    <a href="" class="nav-link">About Us</a>
+                    <a href="" class="nav-link">Community Blogs</a>
+                    <a href="" class="nav-link">Jobs & Careers</a>
+                    <a href="" class="nav-link">Contact us</a>
+                    <a href="" class="nav-link">Story</a>
+                </div>
+                <div class="col-sm-2">
+                    <h5 class="my-3">Services</h5>
+                    <a href="" class="nav-link">Tour Guide</a>
+                    <a href="" class="nav-link">Tour Booking</a>
+                    <a href="" class="nav-link">Hotel Booking</a>
+                    <a href="" class="nav-link">Cab Booking</a>
+                    <a href="" class="nav-link">Rental Services</a>
+                </div>
+                <div class="col-sm-2">
+                    <h5 class="my-3">Legal</h5>
+                    <a href="" class="nav-link">Terms of Services</a>
+                    <a href="" class="nav-link">Privacy Policy</a>
+                    <a href="" class="nav-link">Cookies Policy</a>
+                    <a href="" class="nav-link">Data Policy</a>
+                    <a href="" class="nav-link">Refund Policy</a>
+                </div>
+            </div>
+        </div>
+        <hr style="background-color:var(--hover-color)" class="container my-1" />
+        <div class="container">
+            <p class="text-center">© 2025 OpenTrip Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

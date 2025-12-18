@@ -1,0 +1,501 @@
+﻿/* File: /Content/css/hero-and-cards.css
+   Purpose: Hero section, top destinations, hotels grid, promo cards.
+   Author: cleaned & reorganized
+*/
+
+/* ---------- Variables ---------- */
+:root {
+    --primary-btn: #0d6efd;
+    --card-radius: 18px;
+    --muted: #7b7b7b;
+    --accent-1: #ffea00;
+    --accent-2: #fff6f0;
+    --accent-3: #ffd09a;
+    --accent-4: #f0f5fb;
+    --gap: 20px;
+}
+
+/* ---------- Reset / small helpers ---------- */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------- HERO SECTION ---------- */
+.hero-section-wrap {
+    background: url("/Content/Gallery/elizeu-dias-SEq9dyZSe6c-unsplash.jpg") center / cover no-repeat;
+    padding: 8% 10%;
+}
+
+.hero-text {
+    width: 80%;
+    margin: 20px auto;
+    color: var(--bg-nav);
+}
+
+/* ---------- SEARCH BAR ---------- */
+.search-bar form {
+    display: flex;
+    gap: 5px;
+    background: #fff;
+    height: 45px;
+    width: 80%;
+    margin: 35px auto;
+    align-items: center;
+    padding: 0 10px;
+    border-radius: 6px;
+}
+
+    .search-bar form select,
+    .search-bar form input {
+        font-size: 14px;
+        font-weight: 700;
+        color: #888888;
+        border: none;
+        background: transparent;
+    }
+
+/* If you are using Bootstrap's .form-control and want to remove focus outlines: */
+.form-control,
+.search-bar .form-control {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    outline: none;
+}
+
+    .form-control:focus,
+    .search-bar .form-control:focus {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        outline: none;
+    }
+
+/* ---------- HORIZONTAL CARD CAROUSEL ---------- */
+.card-container {
+    width: 95%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.card-body {
+    display: flex;
+    gap: 25px;
+    flex-wrap: nowrap; /* keep single row for carousel effect */
+    transition: transform 300ms ease;
+    will-change: transform;
+}
+
+/* Single card */
+.card-item {
+    max-width: 208px;
+    flex: 0 0 208px;
+    border: 1px solid #bdbdbd;
+    box-shadow: 0 0 5px rgba(128, 128, 128, 0.35);
+    border-radius: 10px;
+    background: #fff;
+    overflow: hidden;
+}
+
+/* image area inside the card */
+.card-img {
+    max-height: 155px;
+    overflow: hidden;
+    display: block;
+}
+
+    .card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 300ms ease;
+    }
+
+        .card-img img:hover {
+            transform: scale(1.08);
+        }
+
+/* card text */
+.card-item .card-text {
+    padding: 10px;
+}
+
+    .card-item .card-text h4 {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--bg-nav);
+        margin: 0 0 6px;
+    }
+
+/* small arrow/icon hover */
+.fa-angle-left:hover,
+.fa-angle-right:hover {
+    color: #888888;
+    cursor: pointer;
+}
+
+/* responsive tweak for very small screens */
+@media (max-width: 580px) {
+    .card-item {
+        max-width: 185px;
+        flex: 0 0 185px;
+    }
+}
+
+/* ---------- TOP DESTINATIONS GRID ---------- */
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.destination-grid-small {
+    border: 2px solid #808080;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    background: #fff;
+}
+
+    .destination-grid-small img {
+        width: 100%;
+        display: block;
+        transition: transform 300ms ease;
+        cursor: pointer;
+    }
+
+        .destination-grid-small img:hover {
+            transform: scale(1.08);
+        }
+
+/* bottom text overlay */
+.destination-grid-text {
+    background: var(--bg-nav);
+    color: var(--hover-color);
+    padding: 8px 12px;
+    font-size: 18px;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    position: absolute;
+    width: calc(100% - 22px);
+    bottom: 8px;
+    left: 8px;
+    border-radius: 10px;
+}
+
+/* responsive destinations grid */
+@media (max-width: 520px) {
+    .destination-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ---------- HOTELS CARDS (GRID) ---------- */
+.hotels-container {
+    padding: 28px 12px;
+}
+
+.hotel-card {
+    background: #fff;
+    border-radius: var(--card-radius);
+    overflow: hidden;
+    box-shadow: 0 8px 26px rgba(19, 22, 33, 0.08);
+    transition: transform .25s ease, box-shadow .25s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+    .hotel-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 40px rgba(19, 22, 33, 0.12);
+    }
+
+.hotel-img {
+    width: 100%;
+    height: 200px; /* desktop height */
+    object-fit: cover;
+    display: block;
+}
+
+/* media overlay (right-top circular button) */
+.hotel-media {
+    position: relative;
+    background: white;
+}
+
+.media-action {
+    position: absolute;
+    right: 12px;
+    top: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255,255,255,0.8);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    color: #111;
+    border: none;
+    text-decoration: none;
+}
+
+/* card body/layout */
+.hotel-body {
+    padding: 18px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hotel-title {
+    font-size: 1rem;
+    font-weight: 700;
+    margin: 0 0 8px 0;
+    color: #0b1220;
+    line-height: 1.2;
+}
+
+.hotel-meta {
+    color: var(--muted);
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+    .hotel-meta svg {
+        opacity: 0.8;
+    }
+
+.hotel-rating {
+    margin-left: auto;
+    color: #111;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    gap: 4px;
+    align-items: center;
+}
+
+.stars {
+    color: #111;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+}
+
+.hotel-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.price {
+    font-weight: 800;
+    font-size: 1.1rem;
+}
+
+.per-person {
+    font-weight: 500;
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-left: 6px;
+}
+
+.book-btn {
+    padding: 6px 14px;
+    border-radius: 18px;
+    font-size: 0.85rem;
+    border: 1px solid rgba(13,110,253,0.12);
+    background: #fff;
+    color: var(--primary-btn);
+    box-shadow: 0 4px 8px rgba(13,110,253,0.06);
+}
+
+/* spacing for columns (if using Bootstrap .col) */
+.hotel-grid .col {
+    margin-bottom: 24px;
+}
+
+/* hotel image smaller on tablet/smaller screens */
+@media (max-width: 991px) {
+    .hotel-img {
+        height: 180px;
+    }
+}
+
+/* ---------- PROMO / FEATURE CARDS (bottom section) ---------- */
+.promo {
+    padding: 56px 0;
+    background: transparent;
+}
+
+    .promo .badge-pill {
+        display: inline-block;
+        padding: 6px 12px;
+        border-radius: 999px;
+        background: #f3f6f9;
+        font-size: 0.8rem;
+        color: #202633;
+        margin-bottom: 18px;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+    }
+
+    .promo h1 {
+        font-size: 2.25rem;
+        font-weight: 800;
+        line-height: 1.06;
+        margin-bottom: 18px;
+    }
+
+    .promo p.lead {
+        color: var(--muted);
+        max-width: 520px;
+        margin-bottom: 22px;
+        font-size: 0.98rem;
+    }
+
+/* Store buttons */
+.store-buttons .btn-store {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 0;
+    background: #0d1117;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    box-shadow: 0 6px 18px rgba(3,8,23,0.06);
+    text-decoration: none;
+}
+
+.btn-store + .btn-store {
+    margin-left: 12px;
+}
+
+/* Right side cards grid */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--gap);
+    align-items: start;
+    justify-items: center;
+}
+
+.info-card {
+    width: 230px;
+    min-height: 120px;
+    border-radius: var(--card-radius);
+    padding: 18px;
+    box-shadow: 0 10px 24px rgba(19,22,33,0.06);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+}
+
+    .info-card .icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        box-shadow: 0 6px 18px rgba(19,22,33,0.06);
+    }
+
+    .info-card h6 {
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 700;
+    }
+
+    .info-card p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.83rem;
+    }
+
+/* card backgrounds */
+.card-yellow {
+    background: linear-gradient(180deg,#fff966 0%, #ffe86b 100%);
+    color: #111;
+}
+
+.card-white {
+    background: #fff;
+    color: #111;
+}
+
+.card-blue {
+    background: linear-gradient(180deg,#f0f7ff 0%, #e6f0ff 100%);
+    color: #111;
+}
+
+.card-orange {
+    background: linear-gradient(180deg,#ffb35c 0%, #ff9f3a 100%);
+    color: #111;
+}
+
+.avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    overflow: hidden;
+    display: inline-block;
+}
+
+/* promo responsiveness */
+@media (max-width: 991px) {
+    .promo h1 {
+        font-size: 1.9rem;
+    }
+
+    .info-card {
+        width: 100%;
+    }
+
+    .cards-grid {
+        grid-template-columns: repeat(2, minmax(140px, 1fr));
+    }
+}
+
+@media (max-width: 767px) {
+    .promo {
+        padding: 36px 0;
+    }
+
+    .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .promo p.lead {
+        max-width: 100%;
+    }
+
+    .promo .col-left, .promo .col-right {
+        padding: 0 18px;
+    }
+}

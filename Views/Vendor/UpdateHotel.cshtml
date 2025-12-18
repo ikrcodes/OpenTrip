@@ -1,0 +1,57 @@
+﻿@model Tour_Travels.Models.Add_Hotel
+@{
+    ViewBag.Title = "UpdateHotel";
+    Layout = "~/Views/Shared/VendorMaster.cshtml";
+}
+<div class="" style="">
+    <div class="row">
+        <div class="col-sm-3"></div>
+
+        <div class="col-sm-6 shadow-lg rounded-2" style="margin:2% auto;padding:0">
+            <div class="rounded-2" style="background-color:var(--bg-nav);color:white; padding:2%">
+                <h3 class="text-center">Update Hotel Details</h3>
+            </div>
+            <div style="padding:2%">
+                @using (Html.BeginForm("UpdateHotel", "Vendor", FormMethod.Post))
+                {
+                    <div class="row">
+                        <div class="col-6">
+                            <input type="hidden" value="@ViewBag.id" name="id" />
+                            <div>
+                                @Html.LabelFor(model => model.Hotel_Name)
+                                @Html.TextBoxFor(model => model.Hotel_Name, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Hotel_Name, "", new { style = "color:red" })
+
+                            </div>
+                            <div>
+                                @Html.LabelFor(model => model.Hotel_Location)
+                                @Html.TextBoxFor(model => model.Hotel_Location, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Hotel_Location, "", new { style = "color:red" })
+
+                            </div>
+
+
+                        </div>
+                        <div class="col-6">
+                            <div>
+                                @Html.LabelFor(model => model.Hotel_Price)
+                                @Html.TextBoxFor(model => model.Hotel_Price, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Hotel_Price, "", new { style = "color:red" })
+                            </div>
+                            <div>
+                                @Html.LabelFor(model => model.Hotel_Address)
+                                @Html.TextBoxFor(model => model.Hotel_Address, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Hotel_Address, "", new { style = "color:red" })
+                            </div>
+                        </div>
+                        <input type="submit" class="btn " style="width:96%; margin:10px auto" value="Update" />
+                    </div>
+                    <h3>@ViewBag.msg</h3>
+                }
+            </div>
+        </div>
+        <div class="col-sm-3"></div>
+    </div>
+</div>
+
+

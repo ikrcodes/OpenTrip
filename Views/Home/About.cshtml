@@ -1,0 +1,690 @@
+﻿
+@{
+    ViewBag.Title = "About";
+    Layout = "~/Views/Shared/GeneralMaster.cshtml";
+}
+
+
+
+    <!-- Bootstrap CSS (v5) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+    /* ---------- Page styles ---------- */
+    :root{
+      --brand:#0d6efd;
+      --accent:#ff7b54;
+      --muted:#6c757d;
+    }
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      line-height:1.6;
+      color:#222;
+      background:#fff;
+    }
+
+    /* Hero */
+    .hero {
+      background-image: linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url('https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=2000&q=60');
+      background-size:cover;
+      background-position:center;
+      color: #fff;
+      padding: 120px 0;
+    }
+    .hero .tagline {
+      font-weight:700;
+      font-size: clamp(26px, 4vw, 44px);
+      letter-spacing: -0.3px;
+    }
+    .hero .sub {
+      color: rgba(255,255,255,0.9);
+      font-size:1.05rem;
+      margin-bottom:20px;
+    }
+
+    /* Story */
+    .story { padding: 60px 0; }
+    .story .founder-photo {
+      max-width: 420px;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+
+    /* Values */
+    .value-card {
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform .25s ease, box-shadow .25s ease;
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(15,15,15,0.04);
+    }
+    .value-card:hover { transform: translateY(-6px); box-shadow: 0 10px 30px rgba(15,15,15,0.08); }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 30px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 6px;
+      bottom: 6px;
+      width: 3px;
+      background: linear-gradient(180deg, var(--brand), var(--accent));
+      border-radius: 3px;
+      opacity: .95;
+    }
+    .timeline-item {
+      position: relative;
+      padding: 16px 18px 16px 40px;
+      margin-bottom: 18px;
+      background: #fbfbfb;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(10,10,10,0.03);
+    }
+    .timeline-item .dot {
+      position: absolute;
+      left: -4px;
+      top: 20px;
+      width: 28px;
+      height: 28px;
+      background: #fff;
+      border: 3px solid var(--brand);
+      border-radius: 50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--brand);
+      font-weight:700;
+    }
+
+    /* Team */
+    .team .member {
+      transition: transform .25s ease;
+      cursor: pointer;
+      border-radius:12px;
+    }
+    .team .member:hover { transform: translateY(-6px); }
+    .member-bio {
+      display: none;
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Stats */
+    .stats {
+      background: linear-gradient(90deg, rgba(13,110,253,0.06), rgba(255,123,84,0.03));
+      padding: 36px;
+      border-radius: 14px;
+    }
+    .stat-num { font-size: 34px; font-weight:700; color:var(--brand); }
+
+    /* Testimonials */
+    .testimonial {
+      background: #fff;
+      padding: 24px;
+      border-radius: 10px;
+      box-shadow: 0 8px 28px rgba(15,15,15,0.06);
+    }
+        /* FAQ custom */
+        .faq-search {
+            max-width: 520px;
+        }
+
+        .accordion-button::after {
+            display: none;
+        }
+        /* we'll use our own icon */
+        .faq-icon {
+            transition: transform .2s ease;
+        }
+
+        .accordion-item {
+            border: none;
+        }
+
+        .accordion-button {
+            gap: .75rem;
+        }
+
+    /* Footer CTA */
+    .cta-hero {
+      background: linear-gradient(90deg, rgba(13,110,253,0.95), rgba(255,123,84,0.95));
+      color:#fff;
+      padding:30px;
+      border-radius: 10px;
+      margin-top: 24px;
+    }
+
+    @@media (max-width: 768px) {
+      .hero { padding: 80px 0; }
+      .story { padding: 40px 0; }
+    }
+</style>
+    
+    <header class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 text-white">
+                    <h1 class="tagline">We Create Unforgettable Journeys</h1>
+                    <p class="sub">Local experts. Handcrafted itineraries. Responsible travel. Explore offbeat locations and popular destinations with safety & comfort.</p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn btn-primary btn-lg">Explore Packages</a>
+                        <a href="#story" class="btn btn-outline-light btn-lg">Our Story</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block">
+                    <!-- optional small card -->
+                    <div class="card p-3 shadow-sm bg-white text-dark" style="margin-top:40px;">
+                        <h5 class="mb-1">Why travelers love us</h5>
+                        <p class="mb-2 text-muted">Personalized guides · 24/7 support · Best price guarantee</p>
+                        <div class="d-flex gap-3">
+                            <div>
+                                <h3 class="mb-0">10k+</h3>
+                                <small class="text-muted">Happy travelers</small>
+                            </div>
+                            <div>
+                                <h3 class="mb-0">250+</h3>
+                                <small class="text-muted">Destinations</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="mt-5">
+        <div class="container">
+
+
+
+            <hr class="my-5">
+
+            <!-- GALLERY / DESTINATIONS (Bootstrap carousel) -->
+            <section id="gallery">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h3 class="mb-0">Top Destinations</h3>
+                    <small class="text-muted">Handpicked by our travel experts</small>
+                </div>
+
+                <div id="destCarousel" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner rounded-4 overflow-hidden shadow-sm">
+                        <div class="carousel-item active">
+                            <img src="~/Content/Gallery/kalen-emsley-Bkci_8qcdvQ-unsplash.jpg" class="d-block w-100" alt="destination 1" style="height:400px">
+                            <div class="carousel-caption d-none d-md-block text-start">
+                                <h5>Himalayan Treks</h5>
+                                <p>Remote trails, mountain homestays, and starry nights.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="~/Content/Gallery/elizeu-dias-SEq9dyZSe6c-unsplash.jpg" class="d-block w-100" alt="destination 2" style="height:400px">
+                            <div class="carousel-caption d-none d-md-block text-start">
+                                <h5>Tropical Beaches</h5>
+                                <p>Relaxing beach stays and island hopping adventures.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item">
+                            <img src="~/Content/Gallery/jacek-dylag-SPpsFbCaN2A-unsplash.jpg" class="d-block w-100" alt="destination 3" style="height:400px">
+                            <div class="carousel-caption d-none d-md-block text-start">
+                                <h5>Cultural Trails</h5>
+                                <p>Historical cities, local food tours, and heritage walks.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#destCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#destCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </section>
+
+            <hr class="my-5">
+
+            <!-- VALUES & STATS -->
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-7">
+                    <h3>What We Believe In</h3>
+                    <p class="text-muted">Our values guide how we design trips and work with communities. We believe in safety, authenticity, and long-term positive impact.</p>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="value-card p-3">
+                                <div class="d-flex align-items-start gap-3">
+                                    <i class="bi bi-globe2 fs-2 text-primary"></i>
+                                    <div>
+                                        <h6 class="mb-1">Responsible Travel</h6>
+                                        <p class="mb-0 small text-muted">We minimize footprint & support local livelihoods.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="value-card p-3">
+                                <div class="d-flex align-items-start gap-3">
+                                    <i class="bi bi-shield-check fs-2 text-primary"></i>
+                                    <div>
+                                        <h6 class="mb-1">Safety First</h6>
+                                        <p class="mb-0 small text-muted">Trusted partners, verified guides, emergency support.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="value-card p-3">
+                                <div class="d-flex align-items-start gap-3">
+                                    <i class="bi bi-people fs-2 text-primary"></i>
+                                    <div>
+                                        <h6 class="mb-1">Local Partnerships</h6>
+                                        <p class="mb-0 small text-muted">We hire local guides and contribute to community projects.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="value-card p-3">
+                                <div class="d-flex align-items-start gap-3">
+                                    <i class="bi bi-stars fs-2 text-primary"></i>
+                                    <div>
+                                        <h6 class="mb-1">Curated Experiences</h6>
+                                        <p class="mb-0 small text-muted">Unique itineraries built from traveler feedback.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="stats">
+                        <h6 class="text-muted">By the numbers</h6>
+                        <div class="row text-center mt-3">
+                            <div class="col-4">
+                                <div class="stat-num counter" data-target="10000">0</div>
+                                <small class="text-muted">Happy Travellers</small>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-num counter" data-target="250">0</div>
+                                <small class="text-muted">Destinations</small>
+                            </div>
+                            <div class="col-4">
+                                <div class="stat-num counter" data-target="98">0</div>
+                                <small class="text-muted">Satisfaction %</small>
+                            </div>
+                        </div>
+                        <div class="text-center mt-3">
+                            <a class="btn btn-outline-primary" href="#">See More Impact</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-5">
+
+            <!-- TIMELINE -->
+            <section id="timeline" class="mb-5">
+                <h3>Our Journey</h3>
+                <div class="timeline mt-4">
+                    <div class="timeline-item">
+                        <div class="dot">2023</div>
+                        <h6>Founded</h6>
+                        <p class="mb-0 small text-muted">Two friends started with a road trip; grew to a small travel collective.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="dot">2024</div>
+                        <h6>First 1000 travellers</h6>
+                        <p class="mb-0 small text-muted">Reached first milestone with group treks and homestays.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="dot">2025</div>
+                        <h6>Responsible Tours Initiative</h6>
+                        <p class="mb-0 small text-muted">Launched local partnership program and carbon offset for trips.</p>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="dot">2025</div>
+                        <h6>Expanded to 250+ destinations</h6>
+                        <p class="mb-0 small text-muted">Added new islands, mountains and cultural routes.</p>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="my-5">
+
+            <!-- TEAM -->
+            <section class="team mb-5">
+                <h3>Meet the Team</h3>
+                <p class="text-muted">Friendly faces who plan and support your trips.</p>
+
+                <div class="row g-3">
+                    <!-- Member 1 -->
+                    <div class="col-md-4">
+                        <div class="member p-3 bg-white shadow-sm" data-member="bio1">
+                            <div class="d-flex gap-3 align-items-center">
+                                <img src="~/Content/img/profile.jpg" alt="member" class="rounded-circle" width="72" height="72">
+                                <div>
+                                    <h6 class="mb-0">Ikrar A.</h6>
+                                    <small class="text-muted">founder & CEO</small>
+                                </div>
+                            </div>
+                            <div id="bio1" class="member-bio">Ikrar leads product and strategy. Loves mountains & community-led travel.</div>
+                        </div>
+                    </div>
+
+                    <!-- Member 2 -->
+                    <div class="col-md-4">
+                        <div class="member p-3 bg-white shadow-sm" data-member="bio2">
+                            <div class="d-flex gap-3 align-items-center">
+                                <img src="~/Content/img/girl.jpg" alt="member" class="rounded-circle" width="72" height="72">
+                                <div>
+                                    <h6 class="mb-0">Naila Khan</h6>
+                                    <small class="text-muted">Head of Operations</small>
+                                </div>
+                            </div>
+                            <div id="bio2" class="member-bio">Naila ensures every trip runs smoothly and partners are vetted carefully.</div>
+                        </div>
+                    </div>
+
+                    <!-- Member 3 -->
+                    <div class="col-md-4">
+                        <div class="member p-3 bg-white shadow-sm" data-member="bio3">
+                            <div class="d-flex gap-3 align-items-center">
+                                <img src="~/Content/img/men.jpg" alt="member" class="rounded-circle" width="72" height="72">
+                                <div>
+                                    <h6 class="mb-0">Ravi Patel</h6>
+                                    <small class="text-muted">Lead Guide</small>
+                                </div>
+                            </div>
+                            <div id="bio3" class="member-bio">Ravi has 10+ years guiding remote treks and designing local experiences.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <hr class="my-5">
+
+            <!-- TESTIMONIALS -->
+            <section id="testimonials" class="mb-5">
+                <h3>What Travelers Say</h3>
+                <div id="testiCarousel" class="carousel slide mt-3" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="testimonial p-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=200&q=60" class="rounded-circle" width="56" height="56" alt="">
+                                    <div>
+                                        <strong>Rahul R.</strong><br>
+                                        <small class="text-muted">Solo Traveller</small>
+                                    </div>
+                                </div>
+                                <p class="mt-3 mb-0">"Amazing itinerary and the local guide made our trip so memorable. Highly recommend WanderOn!"</p>
+                            </div>
+                        </div>
+
+                        <div class="carousel-item">
+                            <div class="testimonial p-4">
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="https://images.unsplash.com/photo-1544005313-9d2a0b17f5d9?auto=format&fit=crop&w=200&q=60" class="rounded-circle" width="56" height="56" alt="">
+                                    <div>
+                                        <strong>Rohit K.</strong><br>
+                                        <small class="text-muted">Family Trip</small>
+                                    </div>
+                                </div>
+                                <p class="mt-3 mb-0">"Thoughtful planning, comfortable stays, and the team took care of everything. Kids loved it!"</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="carousel-control-prev" type="button" data-bs-target="#testiCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#testiCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+            </section>
+            <!-- FAQ SECTION -->
+            <section id="faq" class="mb-5">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h3 class="mb-0">Frequently Asked Questions</h3>
+                        <p class="text-muted small mb-0">Answers to common questions about booking, cancellations, safety and more.</p>
+                    </div>
+                    <div class="faq-search">
+                        <input id="faqSearch" class="form-control" type="search" placeholder="Search FAQs (e.g., payment, cancel, group)" aria-label="Search FAQs">
+                    </div>
+                </div>
+
+                <div class="accordion" id="faqAccordion">
+                    <!-- Q1 -->
+                    <div class="accordion-item mb-2 shadow-sm">
+                        <h2 class="accordion-header" id="faqHeading1">
+                            <button class="accordion-button collapsed bg-white p-3" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse1" aria-expanded="false" aria-controls="faqCollapse1">
+                                <i class="bi bi-question-circle-fill text-primary faq-icon"></i>
+                                <span class="ms-2">How do I book a trip?</span>
+                            </button>
+                        </h2>
+                        <div id="faqCollapse1" class="accordion-collapse collapse" aria-labelledby="faqHeading1" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                You can book via our website by selecting a package and following the checkout steps, or contact our travel specialists by phone or email for custom bookings.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="accordion-item mb-2 shadow-sm">
+                        <h2 class="accordion-header" id="faqHeading2">
+                            <button class="accordion-button collapsed bg-white p-3" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse2" aria-expanded="false" aria-controls="faqCollapse2">
+                                <i class="bi bi-credit-card-2-front-fill text-primary faq-icon"></i>
+                                <span class="ms-2">What payment methods do you accept?</span>
+                            </button>
+                        </h2>
+                        <div id="faqCollapse2" class="accordion-collapse collapse" aria-labelledby="faqHeading2" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                We accept major credit/debit cards, UPI, netbanking and popular wallets. For large group bookings we also accept bank transfers — contact support for invoice & bank details.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="accordion-item mb-2 shadow-sm">
+                        <h2 class="accordion-header" id="faqHeading3">
+                            <button class="accordion-button collapsed bg-white p-3" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse3" aria-expanded="false" aria-controls="faqCollapse3">
+                                <i class="bi bi-arrow-repeat text-primary faq-icon"></i>
+                                <span class="ms-2">What is your cancellation & refund policy?</span>
+                            </button>
+                        </h2>
+                        <div id="faqCollapse3" class="accordion-collapse collapse" aria-labelledby="faqHeading3" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Cancellation terms vary by package. Typically: full refund if cancelled 30+ days before departure, partial refund within 7–30 days, and no refund within 7 days. Some bookings (flights/stays) may be non-refundable. Please check the package details or contact support.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="accordion-item mb-2 shadow-sm">
+                        <h2 class="accordion-header" id="faqHeading4">
+                            <button class="accordion-button collapsed bg-white p-3" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse4" aria-expanded="false" aria-controls="faqCollapse4">
+                                <i class="bi bi-people-fill text-primary faq-icon"></i>
+                                <span class="ms-2">Do you offer group or custom tours?</span>
+                            </button>
+                        </h2>
+                        <div id="faqCollapse4" class="accordion-collapse collapse" aria-labelledby="faqHeading4" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Yes — we organise private groups, corporate outings and custom itineraries. Tell us your dates, budget and preferences and we'll craft a tailored plan.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="accordion-item mb-2 shadow-sm">
+                        <h2 class="accordion-header" id="faqHeading5">
+                            <button class="accordion-button collapsed bg-white p-3" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse5" aria-expanded="false" aria-controls="faqCollapse5">
+                                <i class="bi bi-shield-lock-fill text-primary faq-icon"></i>
+                                <span class="ms-2">What about safety and emergency support?</span>
+                            </button>
+                        </h2>
+                        <div id="faqCollapse5" class="accordion-collapse collapse" aria-labelledby="faqHeading5" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                Safety is our priority: all guides are vetted, we share detailed pre-trip safety notes, and provide 24/7 emergency contact while you are on tour.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Q6 (example extra) -->
+                    <div class="accordion-item mb-2 shadow-sm">
+                        <h2 class="accordion-header" id="faqHeading6">
+                            <button class="accordion-button collapsed bg-white p-3" type="button" data-bs-toggle="collapse" data-bs-target="#faqCollapse6" aria-expanded="false" aria-controls="faqCollapse6">
+                                <i class="bi bi-chat-dots-fill text-primary faq-icon"></i>
+                                <span class="ms-2">I have more questions — how can I contact support?</span>
+                            </button>
+                        </h2>
+                        <div id="faqCollapse6" class="accordion-collapse collapse" aria-labelledby="faqHeading6" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body">
+                                You can reach us via the contact form on our site, email support@wanderon.example or call +91-12345-67890. Our team replies within 24 hours on weekdays.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+            <!-- CTA -->
+            <section class="cta-hero text-center">
+                <h4 class="mb-2">Ready to explore?</h4>
+                <p class="mb-3">Book a trip with local experts — custom itineraries, safe guides, and full support.</p>
+                <a href="#" class="btn btn-light btn-lg">Start Your Adventure</a>
+            </section>
+
+            <hr class="my-5">
+
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+   
+
+    <!-- jQuery (for interactivity / simple animations) -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+    $(function(){
+      // Set current year
+      $('#year').text(new Date().getFullYear());
+
+      // TEAM: toggle bios on member click
+      $('.member').on('click', function(){
+        // hide other bios
+        $('.member-bio').not('#' + $(this).data('member')).slideUp(180);
+        $('#' + $(this).data('member')).slideToggle(180);
+      });
+
+      // Animate counters when section is visible
+      function animateCounters() {
+        $('.counter').each(function(){
+          var $el = $(this);
+          var target = +$el.data('target');
+          $({countNum: +$el.text()}).animate({countNum: target}, {
+            duration: 1400,
+            easing: 'swing',
+            step: function() {
+              $el.text(Math.floor(this.countNum));
+            },
+            complete: function() {
+              $el.text(this.countNum);
+            }
+          });
+        });
+      }
+      // trigger once on scroll into view
+      var countersTriggered = false;
+      $(window).on('scroll load', function(){
+        var offset = $('.stats').offset().top - $(window).height() + 120;
+        if (!countersTriggered && $(window).scrollTop() > offset) {
+          animateCounters();
+          countersTriggered = true;
+        }
+      });
+
+      // Smooth scroll to anchor for links in page
+      $('a[href^="#"]').on('click', function(e){
+        var target = $(this.getAttribute('href'));
+        if (target.length) {
+          e.preventDefault();
+          $('html,body').animate({scrollTop: target.offset().top - 64}, 600);
+        }
+      });
+
+      // Auto start testimonials carousel
+      var testi = new bootstrap.Carousel('#testiCarousel', {interval: 6000});
+
+      // Optional: Pause carousel on hover (desktop)
+      $('#testiCarousel').hover(function(){
+        testi.pause();
+      }, function(){
+        testi.cycle();
+      });
+        // FAQ: toggle icon rotation on collapse show/hide
+        $('#faqAccordion .accordion-collapse').on('show.bs.collapse', function () {
+            $(this).prev().find('.faq-icon').css('transform', 'rotate(90deg)');
+        });
+        $('#faqAccordion .accordion-collapse').on('hide.bs.collapse', function () {
+            $(this).prev().find('.faq-icon').css('transform', 'rotate(0deg)');
+        });
+
+        // FAQ: simple search/filter
+        $('#faqSearch').on('input', function () {
+            var q = $(this).val().toLowerCase().trim();
+            if (!q) {
+                $('#faqAccordion .accordion-item').show();
+                return;
+            }
+            $('#faqAccordion .accordion-item').each(function () {
+                var question = $(this).find('.accordion-header button').text().toLowerCase();
+                var answer = $(this).find('.accordion-body').text().toLowerCase();
+                if (question.indexOf(q) !== -1 || answer.indexOf(q) !== -1) {
+                    $(this).show();
+                } else {
+                    // hide non-matching items
+                    $(this).hide();
+                }
+            });
+        });
+
+        // Optional: close other open faqs when search empties
+        $('#faqSearch').on('search', function () {
+            if (!$(this).val()) {
+                $('#faqAccordion .accordion-collapse.show').collapse('hide');
+            }
+        });
+
+        // FAQ keyboard accessibility: press Enter on focused header toggles it
+        $('#faqAccordion .accordion-button').on('keydown', function (e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                $(this).trigger('click');
+            }
+        });
+
+        // FAQ: ensure aria attributes fallback for dynamic icon rotation
+        $('#faqAccordion .accordion-button').each(function () {
+            // initial icon orientation based on aria-expanded
+            var isExpanded = $(this).attr('aria-expanded') === 'true';
+            $(this).find('.faq-icon').css('transform', isExpanded ? 'rotate(90deg)' : 'rotate(0deg)');
+        });
+    });
+    </script>
+

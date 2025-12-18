@@ -1,0 +1,75 @@
+﻿@model Tour_Travels.Models.User
+@{
+    ViewBag.Title = "UpdateProfile";
+    Layout = "~/Views/Shared/UserMaster.cshtml";
+}
+
+<div class="" style="padding: 0 10%">
+    <div class="row">
+        <div class="col-sm-1"></div>
+
+        <div class="col-sm-10 shadow-lg rounded-2" style="margin:2% auto;padding:0">
+            <div class="rounded-2" style="background-color:var(--bg-nav);color:white; padding:2%">
+                <h3>Update Profile</h3>
+            </div>
+            <div style="padding:2%">
+                @using (Html.BeginForm("UpdateProfile", "User", FormMethod.Post))
+                {
+                    <div class="row">
+                        <div class="col-6 my-2">
+                            @Html.LabelFor(model => model.Name)
+                            @Html.TextBoxFor(model => model.Name, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Name, "", new { style = "color:red" })
+                        </div>
+                        <div class="col-6 my-2">
+                            @Html.LabelFor(model => model.Email)
+                            @Html.TextBoxFor(model => model.Email, new { @class = "form-control",disabled="true" })
+                            @Html.ValidationMessageFor(model => model.Email, "", new { style = "color:red" })
+                        </div>
+                        <div class="col-6 my-2">
+                            @Html.LabelFor(model => model.Phone)
+                            @Html.TextBoxFor(model => model.Phone, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Phone, "", new { style = "color:red" })
+                        </div>
+                        <div class="col-6 my-2">
+                            @Html.LabelFor(model => model.Gender)<br />
+                            <label>
+                                @Html.RadioButtonFor(model => model.Gender, "Male") Male
+                            </label>
+                            <label class="ms-3">
+                                @Html.RadioButtonFor(model => model.Gender, "Female") Female
+                            </label>
+                            <label class="ms-3">
+                                @Html.RadioButtonFor(model => model.Gender, "Other") Other
+                            </label>
+                            @Html.ValidationMessageFor(model => model.Gender, "", new { style = "color:red" })
+                        </div>
+                        <div class="col-6 my-2">
+                            @Html.LabelFor(model => model.Address)
+                            @Html.TextBoxFor(model => model.Address, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Address, "", new { style = "color:red" })
+                        </div>
+                        <div class="col-6 my-2">
+                            @Html.LabelFor(model => model.State)
+                            @Html.TextBoxFor(model => model.State, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.State, "", new { style = "color:red" })
+                        </div>
+                        <div class="col-6 my-2">
+                            @Html.LabelFor(model => model.District)
+                            @Html.TextBoxFor(model => model.District, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.District, "", new { style = "color:red" })
+                        </div>
+                        <div class="col-6 my-2">
+                            @Html.LabelFor(model => model.City)
+                            @Html.TextBoxFor(model => model.City, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.City, "", new { style = "color:red" })
+                        </div>
+                        <input type="submit" class="btn my-2" value="Update Details" />
+                    </div>
+                    <h3>@ViewBag.msg</h3>
+                }
+            </div>
+        </div>
+        <div class="col-sm-1"></div>
+    </div>
+</div>

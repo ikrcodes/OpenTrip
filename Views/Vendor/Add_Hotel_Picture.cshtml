@@ -1,0 +1,22 @@
+﻿@using System.Data;
+@using Tour_Travels.Models;
+@{
+    ViewBag.Title = "Add_Hotel_Picture";
+    Layout = "~/Views/Shared/VendorMaster.cshtml";
+}
+
+<div class="row">
+    <div class="col-4"></div>
+    <div class="col-4">
+        <h3>Add Hotel Picture</h3>
+        <hr />
+        <form action="/Vendor/Add_Hotel_Picture" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="hid" value="@ViewBag.hid" />
+            <input type="file" name="pic" class="form-control" />
+            <br />
+            <input type="submit" class="btn btn-danger" value="Add Hotel Picture" />
+        </form>
+        <h3 class="text-center text-success">@ViewBag.msg</h3>
+    </div>
+    <div class="col-4"></div>
+</div>

@@ -1,0 +1,43 @@
+﻿@model IEnumerable<Tour_Travels.Models.View_Vendors>
+@{
+    ViewBag.Title = "Vendors";
+    Layout = "~/Views/Shared/AdminMaster.cshtml";
+}
+
+<div>
+    <h2 style="text-align:center; color:var(--bg-nav)">All Registered Vendors</h2>
+    <hr style="height:2px; background:var(--bg-nav)" />
+    <table class="table table-responsive table-bordered" style="font-size:14px">
+        <tr style="color:var(--hover-color); background:var(--bg-nav)">
+            <th>S.No.</th>
+            <th>Vendor Name</th>
+            <th>Email Id</th>
+            <th>Mobile No.</th>
+            <th>Location</th>
+            <th>Aadhar</th>
+            <th>Password</th>
+            <th>Created At</th>
+            <th>Is Active</th>
+            <th>Delete</th>
+        </tr>
+        @{
+            foreach (var v in Model)
+            {
+                <tr>
+                    <th>@v.Id</th>
+                    <th>@v.Vendor_Name</th>
+                    <th>@v.Vendor_Email</th>
+                    <th>@v.Vendor_Mobile</th>
+                    <th>@v.Vendor_Location</th>
+                    <th>@v.Vendor_adhar</th>
+                    <th>@v.Vendor_Password</th>
+                    <th>@v.Date</th>
+                    <th>@v.Status</th>
+                    <th class="text-center"><a class="text-danger" href="/Admin/DeleteVendor?vid=@v.Id" onclick="return confirm('Do you really want to delete')"><span class="fa fa-trash-o"></span></a></th>
+                </tr>
+            }
+        }
+
+    </table>
+</div>
+

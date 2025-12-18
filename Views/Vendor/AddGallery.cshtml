@@ -1,0 +1,26 @@
+﻿
+@{
+    ViewBag.Title = "AddGallery";
+    Layout = "~/Views/Shared/VendorMaster.cshtml";
+}
+<style>
+    body {
+        background: white;
+    }
+</style>
+<div class="row">
+    <div class="col-4"></div>
+    <div class="col-4" style="padding:2%; margin:2%; box-shadow:0px 0px 5px gray">
+        <h3 style="color:var(--primary-color)">Add Photos in Gallery</h3>
+        <hr />
+       <form action="/Vendor/AddGallery" method="post" enctype="multipart/form-data">
+           <input type="hidden" value="@ViewBag.vendorid" name="vendorid" required />
+           <input class="form-control" type="file" name="pic" required/>
+           <br />
+           <input type="submit" value="Add Photo" class="btn w-100" />
+           <h3>@ViewBag.msg</h3>
+       </form>
+    </div>
+    <div class="col-4"></div>
+</div>
+

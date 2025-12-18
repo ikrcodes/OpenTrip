@@ -1,0 +1,107 @@
+﻿@{
+    Layout = "~/Views/Shared/GeneralMaster.cshtml";
+    Layout = "~/Views/Shared/AdminMaster.cshtml";
+    Layout = "~/Views/Shared/UserMaster.cshtml";
+    Layout = "~/Views/Shared/VendorMaster.cshtml";
+    Layout = "~/Views/Shared/ManagerMaster.cshtml";
+}
+<style>
+    .btn {
+        padding: 5px 15px;
+        font-size: 18px;
+        font-weight: 600;
+        background-color: var(--hover-color);
+        color: var(--bg-nav);
+        border: 2px solid var(--hover-color);
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .form-control {
+        border-radius: 0;
+    }
+
+        .form-control:focus {
+            border: none;
+            outline: none;
+            box-shadow: 0px 0px 5px var(--primary-color);
+        }
+
+    .btn:hover {
+        background-color: none;
+        border: 2px solid var(--hover-color);
+        color: var(--hover-color);
+    }
+    /* ✅ RESPONSIVE NAVBAR (Mobile) */
+    @@media (max-width: 768px) {
+        nav {
+            /*                padding: 10px 4%;*/
+        }
+        /* logo + hamburger + remove flex spacing issue */
+        nav {
+            position: relative;
+        }
+            /* Hide desktop menu initially on mobile */
+            nav ul.menu {
+                position: fixed;
+                top: 0;
+                left: -260px; /* hide left side */
+                top: 54px;
+                width: 260px;
+                height: 100vh;
+                background: var(--bg-nav);
+                display: block;
+                gap: 15px;
+                transition: left 0.3s ease;
+                z-index: 999;
+            }
+                /* show menu when class 'show' added (slide in left → right) */
+                nav ul.menu.show {
+                    left: 0;
+                }
+
+                nav ul.menu li {
+                    width: 100%;
+                }
+
+                    nav ul.menu li .nav-link {
+                        display: block;
+                        width: 100%;
+                        padding: 8px 0;
+                    }
+        /* Hide login button from navbar right on mobile (optional) */
+        /* show hamburger button on mobile */
+        .menu-toggle {
+            display: inline-block;
+        }
+        /* align items: logo left, hamburger right */
+        nav {
+            display: flex;
+            justify-content: space-between;
+        }
+    }
+    /*footerdesign*/
+    footer a {
+        margin: 10px 0;
+    }
+
+    @@media (max-width:768px) {
+        footer {
+            text-align: center;
+        }
+    }
+    table tr:nth-child(odd) {
+        background-color: #ffffff; /* White */
+    }
+
+    table tr:nth-child(even) {
+        background-color: #f5f7fa; /* Soft blueish grey */
+    }
+
+    table tr:hover {
+        background-color: #e2e8f0; /* Hover effect */
+        cursor: pointer;
+    }
+
+</style>
+

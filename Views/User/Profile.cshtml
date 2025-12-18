@@ -1,0 +1,161 @@
+﻿@model Tour_Travels.Models.View_Users
+@{
+    ViewBag.Title = "My Profile";
+    Layout = "~/Views/Shared/UserMaster.cshtml";
+}
+
+<style>
+    .profile-wrapper {
+        background: #fff;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    }
+
+    .profile-img {
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        border: 4px solid var(--bg-nav);
+        object-fit: cover;
+    }
+
+    .profile-name {
+        font-size: 22px;
+        font-weight: 600;
+        margin-top: 10px;
+    }
+
+    .gender-badge {
+        background: #6c757d;
+        color: #fff;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+    }
+
+    .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px 40px;
+    }
+
+    .info-item i {
+        color: var(--bg-nav);
+        margin-right: 8px;
+    }
+
+    .info-label {
+        font-weight: 600;
+        color: #555;
+    }
+
+    .info-value {
+        color: #333;
+        margin-left: 26px;
+    }
+
+    .profile-actions {
+        text-align: right;
+        margin-top: 25px;
+    }
+    /*change photo*/
+</style>
+<div>
+    <h3 class="text-center mb-4" style="color:var(--bg-nav)">My Profile</h3>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+
+            <div class="profile-wrapper">
+                <div class="row">
+
+                    <!-- LEFT : IMAGE + BASIC INFO -->
+                    <div class="col-md-4 text-center border-end">
+                        <img src="~/Content/ProfilePhoto/@Model.Pic" class="profile-img" />
+
+                        <div class="profile-name">@Model.Name</div>
+                        <span class="gender-badge">@Model.Gender</span>
+                        <p class="rounded-pill py-1" style="color:var(--bg-nav); margin-top:10px;background:var(--hover-color);cursor:pointer" data-bs-toggle="modal" data-bs-target="#changePhotoModal">
+                        <span class="fa fa-camera" style="color:var(--bg-nav)"></span>
+                        Change</p>
+                    </div>
+
+                    <!-- RIGHT : USER DETAILS -->
+                    <div class="col-md-8 ps-md-4">
+
+                        <div class="info-grid">
+
+                            <div class="info-item">
+                                <i class="fa fa-envelope"></i>
+                                <span class="info-label">Email</span>
+                                <div class="info-value">@Model.Email</div>
+                            </div>
+
+                            <div class="info-item">
+                                <i class="fa fa-phone"></i>
+                                <span class="info-label">Phone</span>
+                                <div class="info-value">@Model.Phone</div>
+                            </div>
+
+                            <div class="info-item">
+                                <i class="fa fa-map-marker"></i>
+                                <span class="info-label">City</span>
+                                <div class="info-value">@Model.City</div>
+                            </div>
+
+                            <div class="info-item">
+                                <i class="fa fa-building"></i>
+                                <span class="info-label">District</span>
+                                <div class="info-value">@Model.District</div>
+                            </div>
+
+                            <div class="info-item">
+                                <i class="fa fa-flag"></i>
+                                <span class="info-label">State</span>
+                                <div class="info-value">@Model.State</div>
+                            </div>
+
+                            <div class="info-item" style="grid-column: span 2;">
+                                <i class="fa fa-home"></i>
+                                <span class="info-label">Address</span>
+                                <div class="info-value">@Model.Address</div>
+                            </div>
+
+                        </div>
+
+                        <!-- ACTION BUTTONS -->
+
+                    </div>
+                </div>
+                <hr />
+                <div class="d-flex justify-content-end gap-1">
+                    <a href="/User/UpdateProfile" class="btn">Update Profile</a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    @*change image*@
+    
+    <div class="modal fade" id="changePhotoModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">Change Profile Photo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                @*form*@
+            <form action="/Home/ChangePhoto" method="post" enctype="multipart/form-data" class="p-4">
+                <input type="file" name="pic" class="form-control" required/>
+                <input type="submit" class="btn my-2" value="Upload" />
+                <input type="reset" class="btn my-2" value="Cancel" />
+            </form>
+            </div>
+        </div>
+    </div>
+
+</div>

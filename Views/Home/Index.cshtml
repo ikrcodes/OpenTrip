@@ -1,0 +1,472 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/GeneralMaster.cshtml";
+}
+<link rel="stylesheet" href="~/Content/index.css" />
+@using System.Data;
+@using System.Data.SqlClient;
+@using Tour_Travels.Models;
+
+<section class="hero-section-wrap">
+    <div class="searchbar-container">
+        <div class="hero-text">
+            <h2 class=" fw-bold">find, where your next adventure will begin?</h2>
+            <p class="helper text-light">Search destinations, tour types or experiences — e.g., "Manali", "Beach Holiday", "Trekking"</p>
+        </div>
+        <div class="search-bar">
+            <form class="rounded-pill px-3 py-1">
+                <select class=" form-control form-select" style="flex-basis:40%">
+                    <option value="">select experience (e.g.- tours, hotels)</option>
+                    <option>Destinations</option>
+                    <option>Tours</option>
+                    <option>Hotels</option>
+                    <option>Cab</option>
+                    <option>Experience</option>
+                </select>
+                <span style="color:#888888; font-size:25px">|</span>
+                <input class="form-control " type="text" style="flex-basis:40%" placeholder="Search Location (e.g. - Manali, Shimla)" autocomplete="on" />
+                <input type="submit" value="Search" style="flex-basis:20%" class="btn rounded-pill" />
+            </form>
+        </div>
+    </div>
+</section>
+
+<div class="container my-4 position-relative">
+    <h2 class="mt-4 fw-bold" style="color:#282828">Your Journey, Your Way</h2>
+    <p class="text-muted mb-2" style="font-size:16px">Discover The World's Treasure With OpenTrip</p>
+    <a href="/Home/Tours" class="px-4 py-2  rounded-pill position-absolute" style="font-size:14px; background:#f0f0f0; color:#282828;right:10px; bottom:0px">see more</a>
+</div>
+
+<div class="card-container">
+    <span class="fa fa-angle-left fa-2x fw-bold" id="btn-left"></span>
+    <div class="card-wrapper">
+        <div class="card-body">
+            @*----*@
+            @{
+                string qry = "select top 10 * from destination where status='yes' order by id desc";
+                DatabaseManager db = new DatabaseManager();
+                DataTable dt = DatabaseManager.DisplayAllRecords(qry);
+                if (dt.Rows.Count > 0)
+                {
+                    for (int i = 0; i < dt.Rows.Count; i++)
+                    {
+                        <div class="card-item shadow-sm position-relative rounded-2 overflow-hidden">
+                            <span class="position-absolute bg-white shadow py-1 px-2 rounded-pill" style="font-size:12px; font-weight:bold;top:5px; left:5px; z-index:1">popular</span>
+                            <div class="card-img">
+                                <img src="~/Content/Destinations/@dt.Rows[i]["pic"]" style="height:200px"  />
+                            </div>
+                            <div class="card-text">
+                                <div class="d-flex justify-content-between align-items-center my-1">
+                                    <h4 style="flex-basis: 75%">@dt.Rows[i]["dname"]</h4>
+                                    <p class="text-muted" style="font-size:14px;">@dt.Rows[i]["dduration"] days</p>
+                                </div>
+                                <div class="d-flex align-items-center justify-content-between my-2">
+                                    <a href="/Home/TourDetails?id=@dt.Rows[i]["id"]" class="btn" style="padding:5px 15px; font-size:16px; height:auto">View Trip</a>
+                                    <div>
+                                        <p class="p-0 m-0 fw-light" style="font-size:14px">From</p>
+                                        <p class="p-0 m-0 fw-bold">₹@dt.Rows[i]["dprice"]</p>
+                                    </div>
+                                </div>
+                                <div class="rates" style="color:var(--hover-color); font-size:12px">
+                                    <span class="fa fa-star m-0 p-0"></span>
+                                    <span class="fa fa-star m-0 p-0"></span>
+                                    <span class="fa fa-star m-0 p-0"></span>
+                                    <span class="fa fa-star m-0 p-0"></span>
+                                    <span class="fa fa-star-o m-0 p-0"></span>
+                                    <span class="mx-2 text-dark">4.8-1.2k reviews</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            }
+
+
+        </div>
+    </div>
+    <span class="fa fa-angle-right fa-2x fw-bold" id="btn-right"></span>
+</div>
+
+@*code for top destinations*@
+<div class="container">
+    <div class="row mt-5 mb-4">
+        <div class="col-6">
+            <h2 class="fw-bold">Popular Destinations</h2>
+            <p class="text-muted " style="font-size:16px">favorite destinations based on customer reviews</p>
+        </div>
+        <div class="col-6 position-relative" style="font-size:18px">
+            <div style="position:absolute; bottom:10px; right:0">
+                <span class="fa fa-star m-0 p-0"></span>
+                <span class="fa fa-star m-0 p-0"></span>
+                <span class="fa fa-star m-0 p-0"></span>
+                <span class="fa fa-star m-0 p-0"></span>
+                <span class="fa fa-star-o m-0 p-0"></span>
+                <span class="mx-2 text-dark">4.8-1.2k reviews</span>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="destination-grid px-3">
+            <div class="destination-grid-small" style="">
+                <img src="~/Content/Gallery/david-rodrigo-Fr6zexbmjmc-unsplash.jpg" style="height:200px" />
+                <div class="destination-grid-text">
+                    <p class="mt-2">Shimla</p>
+                    <a href="" class="fa fa-arrow-right nav-link" style="padding:8px 10px; border-radius:50%; background:var(--hover-color);color:var(--bg-nav)"></a>
+                </div>
+            </div>
+            <div class="destination-grid-small" style="">
+                <img src="~/Content/Gallery/david-rodrigo-Fr6zexbmjmc-unsplash.jpg" style="height:200px" />
+                <div class="destination-grid-text">
+                    <p class="mt-2">Shimla</p>
+                    <a href="" class="fa fa-arrow-right nav-link" style="padding:8px 10px; border-radius:50%; background:var(--hover-color);color:var(--bg-nav)"></a>
+                </div>
+            </div>
+            <div class="destination-grid-small" style="">
+                <img src="~/Content/Gallery/david-rodrigo-Fr6zexbmjmc-unsplash.jpg" style="height:200px" />
+                <div class="destination-grid-text">
+                    <p class="mt-2">Shimla</p>
+                    <a href="" class="fa fa-arrow-right nav-link" style="padding:8px 10px; border-radius:50%; background:var(--hover-color);color:var(--bg-nav)"></a>
+                </div>
+            </div>
+            <div class="destination-grid-small" style="">
+                <img src="~/Content/Gallery/david-rodrigo-Fr6zexbmjmc-unsplash.jpg" style="height:200px" />
+                <div class="destination-grid-text">
+                    <p class="mt-2">Shimla</p>
+                    <a href="" class="fa fa-arrow-right nav-link" style="padding:8px 10px; border-radius:50%; background:var(--hover-color);color:var(--bg-nav)"></a>
+                </div>
+            </div>
+            <div class="destination-grid-small" style="">
+                <img src="~/Content/Gallery/david-rodrigo-Fr6zexbmjmc-unsplash.jpg" style="height:200px" />
+                <div class="destination-grid-text">
+                    <p class="mt-2">Shimla</p>
+                    <a href="" class="fa fa-arrow-right nav-link" style="padding:8px 10px; border-radius:50%; background:var(--hover-color);color:var(--bg-nav)"></a>
+                </div>
+            </div>
+            <div class="destination-grid-small" style="">
+                <img src="~/Content/Gallery/david-rodrigo-Fr6zexbmjmc-unsplash.jpg" style="height:200px" />
+                <div class="destination-grid-text">
+                    <p class="mt-2">Shimla</p>
+                    <a href="" class="fa fa-arrow-right nav-link" style="padding:8px 10px; border-radius:50%; background:var(--hover-color);color:var(--bg-nav)"></a>
+                </div>
+            </div>
+            <div class="destination-grid-small" style="">
+                <img src="~/Content/Gallery/david-rodrigo-Fr6zexbmjmc-unsplash.jpg" style="height:200px" />
+                <div class="destination-grid-text">
+                    <p class="mt-2">Shimla</p>
+                    <a href="" class="fa fa-arrow-right nav-link" style="padding:8px 10px; border-radius:50%; background:var(--hover-color);color:var(--bg-nav)"></a>
+                </div>
+            </div>
+            <div class="destination-grid-small" style="">
+                <div style="height:200px;background:#f0f0f0">
+                    <p class="px-2" style="color:#888888; font-size:25px;font-weight:700;text-align:center">Crafting Your Perfrct Travel Experience</p>
+                </div>
+                <div class="destination-grid-text">
+                    <p class="mt-2">Browse all destination</p>
+                    <a href="" class="fa fa-arrow-right nav-link" style="padding:8px 10px; border-radius:50%; background:var(--hover-color);color:var(--bg-nav)"></a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+@*code for hotels*@
+<div class="container-fluid" style="background: var(--bg-page); padding: 40px 0">
+    <div class="container my-4 position-relative">
+        <h2 class="mt-4 fw-bold" style="color:#282828">Top Rated Hotels</h2>
+        <p class="text-muted mb-2" style="font-size:16px">Quality as judged by customers. Book at the ideal price!</p>
+        <a href="/Home/Hotels" class="px-4 py-2  rounded-pill position-absolute" style="font-size:14px; background:var(--bg-nav); color:#ffffff;right:10px; bottom:0px">see more</a>
+    </div>
+    <div class="container hotels-container">
+        <div class="row hotel-grid">
+            <!-- Repeat this col for each hotel - using .col-lg-3 for 4 columns on large screens -->
+            <!-- Card 1 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <article class="hotel-card">
+                    <div class="hotel-media">
+                        <img class="hotel-img" src="~/Content/Gallery/david-rodrigo-Fr6zexbmjmc-unsplash.jpg" alt="Hotel image">
+                        <!-- circular right arrow action (optional) -->
+                        <a class="media-action" href="#" aria-label="open">
+                            <!-- simple arrow icon -->
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M8 5L16 12L8 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </a>
+                    </div>
+
+                    <div class="hotel-body">
+                        <div>
+                            <h6 class="hotel-title">California Sunset/Twilight Boat Cruise</h6>
+
+                            <div class="d-flex align-items-center">
+                                <div class="hotel-meta">
+                                    <!-- location pin (inline svg) -->
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-right:6px">
+                                        <path d="M12 11.5a2 2 0 100-4 2 2 0 000 4z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                    Manchester, England
+                                </div>
+
+                                <!-- Rating (simple stars) -->
+                                <div class="hotel-rating">
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hotel-foot">
+                            <div>
+                                <span class="price">$48.25</span>
+                                <span class="per-person">/ person</span>
+                            </div>
+
+                            <div>
+                                <a class="btn book-btn" href="#">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <article class="hotel-card">
+                    <div class="hotel-media">
+                        <img class="hotel-img" src="~/Content/Gallery/david-rodrigo-Fr6zexbmjmc-unsplash.jpg" alt="Hotel image">
+                        <a class="media-action" href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8 5L16 12L8 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+                    </div>
+
+                    <div class="hotel-body">
+                        <div>
+                            <h6 class="hotel-title">NYC: Food Tastings and Culture Tour</h6>
+
+                            <div class="d-flex align-items-center">
+                                <div class="hotel-meta">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-right:6px">
+                                        <path d="M12 11.5a2 2 0 100-4 2 2 0 000 4z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                    Manchester, England
+                                </div>
+
+                                <div class="hotel-rating">
+                                    <div class="stars">★★★★★</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hotel-foot">
+                            <div>
+                                <span class="price">$17.32</span>
+                                <span class="per-person">/ person</span>
+                            </div>
+
+                            <div>
+                                <a class="btn book-btn" href="#">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <article class="hotel-card">
+                    <div class="hotel-media">
+                        <img class="hotel-img" src="~/Content/Gallery/david-rodrigo-Fr6zexbmjmc-unsplash.jpg" alt="Hotel image">
+                        <a class="media-action" href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8 5L16 12L8 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+                    </div>
+
+                    <div class="hotel-body">
+                        <div>
+                            <h6 class="hotel-title">Grand Canyon Horseshoe Bend 2 days</h6>
+
+                            <div class="d-flex align-items-center">
+                                <div class="hotel-meta">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-right:6px">
+                                        <path d="M12 11.5a2 2 0 100-4 2 2 0 000 4z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                    Manchester, England
+                                </div>
+
+                                <div class="hotel-rating">
+                                    <div class="stars">★★★☆☆</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hotel-foot">
+                            <div>
+                                <span class="price">$15.63</span>
+                                <span class="per-person">/ person</span>
+                            </div>
+
+                            <div>
+                                <a class="btn book-btn" href="#">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Card 4 (repeat as needed) -->
+            <div class="col-12 col-md-6 col-lg-3">
+                <article class="hotel-card">
+                    <div class="hotel-media">
+                        <img class="hotel-img" src="~/Content/Gallery/david-rodrigo-Fr6zexbmjmc-unsplash.jpg" alt="Hotel image">
+                        <a class="media-action" href="#"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M8 5L16 12L8 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+                    </div>
+
+                    <div class="hotel-body">
+                        <div>
+                            <h6 class="hotel-title">Seaside Relaxation Package</h6>
+
+                            <div class="d-flex align-items-center">
+                                <div class="hotel-meta">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" style="margin-right:6px">
+                                        <path d="M12 11.5a2 2 0 100-4 2 2 0 000 4z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 1118 0z" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                                    </svg>
+                                    Manchester, England
+                                </div>
+
+                                <div class="hotel-rating">
+                                    <div class="stars">★★★★☆</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="hotel-foot">
+                            <div>
+                                <span class="price">$62.00</span>
+                                <span class="per-person">/ person</span>
+                            </div>
+
+                            <div>
+                                <a class="btn book-btn" href="#">Book Now</a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </div>
+</div>
+@*code for promo section*@
+<section class="promo">
+    <div class="container">
+        <div class="row align-items-center gy-4">
+            <!-- LEFT: badge + headline + text + store buttons -->
+            <div class="col-lg-6 col-left">
+                <span class="badge-pill">Why Choose Us</span>
+
+                <h1>Dare to live the lift<br />you’ve always wanted</h1>
+
+                <p class="lead">
+                    Discover how you can offset your adventure’s carbon emissions and support the sustainable initiatives practiced by our operators worldwide.
+                </p>
+
+                <div class="store-buttons d-flex flex-wrap">
+                    <!-- Google Play (simple svg icon + text) -->
+                    <a href="#" class="btn-store" aria-label="Google Play">
+                        <!-- play icon -->
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path d="M3.2 2.8l12 8.2-12 8.2V2.8z" fill="#fff" opacity="0.0" />
+                            <path d="M3 3l12 8-12 8V3z" fill="#FFF" opacity="0.06"></path>
+                            <path d="M5.7 5.3l10.2 6.7L5.7 18.7V5.3z" fill="#fff" opacity="0.03"></path>
+                        </svg>
+                        <div style="text-align:left;line-height:1">
+                            <div style="font-size:.7rem;opacity:.85">GET IT ON</div>
+                            <div style="font-size:0.95rem;font-weight:700">Google Play</div>
+                        </div>
+                    </a>
+
+                    <!-- App Store -->
+                    <a href="#" class="btn-store" aria-label="App Store" style="background:#111;">
+                        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <rect width="24" height="24" rx="4" fill="#fff" opacity="0.02" />
+                        </svg>
+                        <div style="text-align:left;line-height:1">
+                            <div style="font-size:.7rem;opacity:.85">Download on the</div>
+                            <div style="font-size:0.95rem;font-weight:700">App Store</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <!-- RIGHT: 2x2 card grid -->
+            <div class="col-lg-6 col-right">
+                <div class="cards-grid justify-content-end">
+                    <!-- card 1 - yellow -->
+                    <div class="info-card card-yellow d-flex flex-column align-items-start">
+                        <div class="d-flex align-items-center w-100 justify-content-between">
+                            <div class="icon" style="background:rgba(0,0,0,0.06);">🧳</div>
+                        </div>
+                        <div style="margin-top:6px;">
+                            <h6>4500+ Destination</h6>
+                            <p>Our expert team handpicked all destinations in this site.</p>
+                        </div>
+                    </div>
+
+                    <!-- card 2 - white -->
+                    <div class="info-card card-white d-flex flex-column align-items-start">
+                        <div class="d-flex align-items-center w-100 justify-content-between">
+                            <div class="avatar" style="background:#f1f3f5;">
+                                <!-- placeholder avatar -->
+                                <svg width="56" height="56" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                    <rect width="24" height="24" rx="6" fill="#fff" />
+                                    <circle cx="12" cy="9" r="3" fill="#f1c0c0" />
+                                    <path d="M6 20c1-4 11-4 12 0" fill="#f1c0c0" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div style="margin-top:6px;">
+                            <h6>Great 24/7 Support</h6>
+                            <p>We are here to help, before, during, and even after your trip.</p>
+                        </div>
+                    </div>
+
+                    <!-- card 3 - blue (fast booking) -->
+                    <div class="info-card card-blue d-flex flex-column align-items-start">
+                        <div class="d-flex align-items-center w-100 justify-content-between">
+                            <div class="icon" style="background:#fff">⚡</div>
+                        </div>
+                        <div style="margin-top:6px;">
+                            <h6>Fast Booking</h6>
+                            <p>Secure payment and instant confirmation.</p>
+                        </div>
+                    </div>
+
+                    <!-- card 4 - orange (best price) -->
+                    <div class="info-card card-orange d-flex flex-column align-items-start">
+                        <div class="d-flex align-items-center w-100 justify-content-between">
+                            <div class="icon" style="background:#808080">
+                                <i class="fa fa-star"></i>
+                            </div>
+                            
+                        </div>
+                        <div style="margin-top:6px;">
+                            <h6>Best Price</h6>
+                            <p>Price match within 48 hours of order confirmation.</p>
+                        </div>
+                    </div>
+                </div> <!-- /.cards-grid -->
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+
+
+
+
+<script src="~/Scripts/index.js"></script>
+

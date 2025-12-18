@@ -1,0 +1,134 @@
+﻿* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: "Montserrat", sans-serif;
+}
+
+:root {
+    --bg-nav: #1f4d43;
+    --primary-color: #4B9CD3; /* user zone buttons, links */
+    --hover-color: #F9A826; /* hover / highlight */
+    --bg-page: #FFF7E9; /* light background */
+    --bg-sidebar: #0A1A2F; /* dark sidebar */
+    --text-light: #ffffff;
+}
+.primary{
+    color:var(--bg-nav);
+}
+.text-accent{
+    color:var(--hover-color);
+}
+.fa{
+    color:var(--hover-color);
+    margin:auto 10px;
+}
+.fa:hover{
+    color:var(--bg-page);
+    text-shadow:0px 0px 5px var(--hover-color)
+}
+
+body {
+    background: white;
+}
+
+.menu p {
+    background-color: white;
+    margin: 5px 0px;
+    padding: 5px 10px;
+    transition: all 0.1s;
+}
+
+    .menu p:hover {
+        color: var(--hover-color);
+        background: whitesmoke;
+        box-shadow: 0px 0px 3px var(--hover-color);
+    }
+    .form-control{
+        border:none;
+        outline:none;
+        box-shadow:none;
+    }
+.form-control:focus {
+    border: none;
+    outline:none;
+    box-shadow: 0px 0px 5px var(--primary-color);
+}
+
+/*        navbar style code*/
+nav {
+    background: var(--bg-nav);
+    color: #ffffff;
+    padding: 10px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+    nav ul {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        list-style: none;
+        margin-top: 5px;
+    }
+
+.btn {
+    padding: 5px 15px;
+    font-size: 18px;
+    font-weight: 600;
+    background-color: var(--hover-color);
+    color: var(--bg-nav);
+    border: 2px solid var(--hover-color);
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+    .btn:hover {
+        background-color: none;
+        border: 2px solid var(--hover-color);
+        color: var(--hover-color);
+    }
+
+.logo h4 {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+ul li {
+    font-size: 16px;
+}
+
+    ul li:hover {
+        color: var(--hover-color);
+    }
+
+/* ✅ EXTRA: better nav link color handling */
+.nav-link {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+ul li:hover .nav-link {
+    color: var(--hover-color);
+}
+
+/* ✅ EXTRA: hamburger button default hidden (desktop) */
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 26px;
+    color: #ffffff;
+    cursor: pointer;
+}
+
+    .menu-toggle:focus {
+        outline: none;
+    }
+

@@ -1,0 +1,49 @@
+﻿@model IEnumerable<Tour_Travels.Models.View_Users>
+@{
+    ViewBag.Title = "Users";
+    Layout = "~/Views/Shared/AdminMaster.cshtml";
+}
+
+<div>
+    <h2 style="text-align:center; color:var(--bg-nav)">All Registered Users</h2>
+    <hr style="height:2px; background:var(--bg-nav)" />
+    <table class="table table-responsive table-bordered" style="font-size:14px">
+        <tr style="color:var(--hover-color); background:var(--bg-nav)">
+            <th>S.No.</th>
+            <th>User Name</th>
+            <th>Email Id</th>
+            <th>Mobile No.</th>
+            <th>Gender</th>
+            <th>Address</th>
+            <th>State</th>
+            <th>District</th>
+            <th>City</th>
+            <th>Password</th>
+            <th>CreatedAt</th>
+            <th>IsActive</th>
+            <th>Delete</th>
+        </tr>
+        @{ 
+            foreach(var u in Model)
+            {
+                <tr>
+                    <th>@u.id</th>
+                    <th>@u.Name</th>
+                    <th>@u.Email</th>
+                    <th>@u.Phone</th>
+                    <th>@u.Gender</th>
+                    <th>@u.Address</th>
+                    <th>@u.State</th>
+                    <th>@u.District</th>
+                    <th>@u.City</th>
+                    <th>@u.Password</th>
+                    <th>@u.Date</th>
+                    <th>@u.Status</th>
+                    <th class="text-center"><a class="text-danger" href="/Admin/DeleteUser?uid=@u.id" onclick="return confirm('Do you really want to delete')"><span class="fa fa-trash-o"></span></a></th>
+                </tr>
+            }
+        }
+
+    </table>
+</div>
+

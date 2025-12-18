@@ -1,0 +1,34 @@
+﻿@model Tour_Travels.Models.Contact
+@{
+    ViewBag.Title = "Contact";
+    Layout = "~/Views/Shared/GeneralMaster.cshtml";
+}
+<style>
+    body{
+        background:white;
+    }
+</style>
+
+<div class="row">
+    <div class="col-4"></div>
+    <div class="col-4" style="padding:2%; margin:2%; box-shadow:0px 0px 5px gray">
+        <h3 style="color:var(--primary-color)">Get in Touch</h3>
+        <p class="text-muted">Get In Touch with Our Travel Specialists Or Make a Enquiry.</p>
+        <hr />
+        @using (Html.BeginForm("Contact", "Home", FormMethod.Post))
+        {
+            <input type="hidden" value="@ViewBag.userid" name="userid" />
+            @Html.LabelFor(model => model.Name)
+            @Html.TextBoxFor(model => model.Name, new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.Name, "", new { style = "color:red" })
+            <br />
+            @Html.LabelFor(model => model.Msg)
+            @Html.TextAreaFor(model => model.Msg, new { @class = "form-control",style="height:100px" })
+            @Html.ValidationMessageFor(model => model.Msg, "", new { style = "color:red" })
+            <br />
+            <input type="submit" value="Enquiry Now" class="btn w-100" />
+            <h3>@ViewBag.msg</h3>
+        }
+    </div>
+    <div class="col-4"></div>
+</div>

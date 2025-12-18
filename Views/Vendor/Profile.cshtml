@@ -1,0 +1,58 @@
+﻿@model Tour_Travels.Models.Vendor
+@{
+    ViewBag.Title = "Profile";
+    Layout = "~/Views/Shared/VendorMaster.cshtml";
+}
+
+<div class="row">
+    <div class="col-1"></div>
+    <div class="col-10" style="margin-top:3%">
+        <h2><span class="fa fa-user-circle-o text-info"></span>Vandor Profile Here</h2>
+        @using (Html.BeginForm("Profile", "Vendor", FormMethod.Post))
+        {
+            <div class="row">
+                <div class="col-6">
+                    <span>S.N.</span>
+                    <input type="text" class="form-control" readonly value="@ViewBag.vid" />
+                    <span>Vandor status</span>
+                    <input type="text" class="form-control" readonly value="@ViewBag.status" />
+                    <span>Vandor Name</span>
+                    @Html.TextBoxFor(model => model.Vendor_Name, new { @class = "form-control", Readonly = true })
+                    <span>Vandor Mobile Number</span>
+                    @Html.TextBoxFor(model => model.Vendor_Mobile, new { @class = "form-control", Readonly = true })
+
+                    <span>Vandor Adhar No</span>
+                    @Html.TextBoxFor(model => model.Vendor_adhar, new { @class = "form-control", Readonly = true })
+                </div>
+                <div class="col-6">
+                    <span>Date</span>
+                    <input type="text" class="form-control" readonly value="@ViewBag.vdate" />
+                    <span>Vandor Email</span>
+                    @Html.TextBoxFor(model => model.Vendor_Email, new { @class = "form-control", Readonly = true })
+                    <span>Vandor Location</span>
+                    @Html.TextBoxFor(model => model.Vendor_Location, new { @class = "form-control", Readonly = true })
+                    <span>Vandor Password</span>
+                    @Html.TextBoxFor(model => model.Vendor_Password, new { @class = "form-control", Readonly = true })
+                    <br />
+                    <input type="button" class="btn btn-info form-control text-light" value="Edit" />
+                    <input type="submit" class="btn btn-warning" value="Update" />
+
+                </div>
+            </div>
+
+
+        }
+    </div>
+</div>
+<div class="col-1"></div>
+
+<script>
+    $(document).ready(function () {
+        $(".btn-warning").hide();
+        $(".btn-info").click(function () {
+            $("#Vendor_Name,#Vendor_Email,#Vendor_Mobile").attr("ReadOnly", false);
+            $(".btn-warning").show(); $(".btn-info").hide();
+        })
+
+    })
+</script>

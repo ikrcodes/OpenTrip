@@ -1,0 +1,80 @@
+﻿@model Tour_Travels.Models.Login
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/GeneralMaster.cshtml";
+}<style>
+    .btn-refresh:hover{
+        color:var(--bg-nav)
+    }
+    </style>
+
+
+<div class="" style="padding: 0 10%">
+    <div class="row">
+        <div class="col-sm-4"></div>
+
+        <div class="col-sm-4 shadow-lg rounded-2" style="margin:2% auto;padding:0">
+            <div class="rounded-2" style="background-color:var(--bg-nav);color:white; padding:2%">
+                <h3>Log in,</h3>
+                <p>to unlock more features and continue your journey with <span style="color:var(--hover-color)">OpenTrip</span>.</p>
+            </div>
+            <div style="padding:2%">
+                @using (Html.BeginForm("Login", "Home", FormMethod.Post))
+                {
+
+                        <div class="my-2">
+                            @Html.LabelFor(model => model.UserId)
+                            @Html.TextBoxFor(model => model.UserId, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.UserId, "", new { style = "color:red" })
+                        </div>
+
+                        <div class="my-2">
+                            @Html.LabelFor(model => model.Password)
+                            @Html.TextBoxFor(model => model.Password, new { @class = "form-control", type = "password" })
+                            @Html.ValidationMessageFor(model => model.Password, "", new { style = "color:red" })
+                        </div>
+                        <div class="row">
+                            <label>Match Captcha</label>
+                            <div class="col-4">
+                                <h3><strike id="cph">@ViewBag.cph</strike></h3>
+                                <input type="hidden" name="txtcaptcha" value="@ViewBag.cph" />
+                            </div>
+                            <div class="col-2" style="font-size:30px;cursor:pointer;">
+                                <span class="fa fa-refresh btn-refresh" style=""></span>
+                            </div>
+
+                            <div class="col-6">
+                                <input type="text" name="txtcaptchacode" class=" form-control " placeholder="enter captcha" />
+                            </div>
+                        </div>
+                        <input type="submit" class="btn my-2 w-100" value="Log in" />
+                        <div class="d-flex">
+                            <p class="">
+                                Don't Have any account?
+                            </p>
+                            <a href="/Home/Register" class="nav-link" style="font-size:16px;color:var(--primary-color)">Create Account</a>
+                        </div>
+                    <h3>@ViewBag.msg</h3>
+                }
+            </div>
+        </div>
+        <div class="col-sm-4"></div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function () {
+        $(".fa-refresh").click(function () {
+
+            $.ajax({
+                type: "Post",
+                url: "/Home/RefreshCaptcha",
+                success: function (data) {
+                    $("#cph").text(data);
+                    $("input[name='txtcaptcha']").val(data);
+                }
+            })
+        })
+    })
+</script>

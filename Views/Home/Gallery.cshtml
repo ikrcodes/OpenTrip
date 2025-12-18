@@ -1,0 +1,134 @@
+﻿@using Tour_Travels.Models;
+@using System.Data;
+@using System.Data.SqlClient;
+@{
+    ViewBag.Title = "Gallery";
+    Layout = "~/Views/Shared/GeneralMaster.cshtml";
+}
+<style>
+    .gallery {
+        column-count: 3;
+        column-gap: 20px;
+    }
+
+        .gallery .img {
+            break-inside: avoid;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: auto;
+            
+            cursor: pointer;
+            transition:all 0.3s ease-in-out;
+        }
+
+        .gallery img:hover {
+            transform:scale(1.06);
+        }
+
+    @@media (max-width: 768px) {
+        .gallery {
+            column-count: 2;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .gallery {
+            column-count: 1;
+        }
+    }
+    /*container-fluid*/
+    .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: rgba(0,0,0,0.7);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+
+
+    .big-img {
+        position: relative;
+        max-width: 90%;
+        max-height: 90%;
+    }
+
+        .big-img img {
+            width: auto;
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 10px;
+        }
+    .fa-close {
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        background: white;
+        color: gray;
+        border-radius: 50%;
+        padding: 5px 10px;
+        cursor: pointer;
+    }
+</style>
+@*code for dynayc single image*@
+<div class="lightbox">
+    <div class="big-img">
+        <span class="fa fa-close fa-2x lightbox-close"></span>
+        <img id="lightbox-image" src="~/Content/Gallery/photo1.jpg" />
+    </div>
+</div>
+
+@*code for dynayc single image*@
+<div class="container text-center py-3">
+
+    <h3 style="color:var(--primary-color)">Memories That Last a Lifetime</h3>
+
+    <p class="text-muted">
+        <i>
+            "Traveling is more than just visiting places — it's about creating unforgettable memories.<br /> Our gallery showcases the magical moments captured during our clients’ journeys."
+        </i>
+    </p>
+    <hr />
+    <div class="gallery">
+        @{
+            string qry = "select * from gallery order by id desc";
+            DataTable dt = DatabaseManager.DisplayAllRecords(qry);
+            if (dt.Rows.Count > 0)
+            {
+                for (int i = 0; i < dt.Rows.Count; i++)
+                {
+                    <div class="img">
+                        <img class="gallery-img" src="~/Content/Gallery/@dt.Rows[i]["pic"]" />
+                    </div>
+                }
+            }
+        }
+
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $(".lightbox").hide();
+
+        $("img").click(function () {
+            var img = $(this).attr("src");
+            $("#lightbox-image").attr("src", img);
+            $(".lightbox").fadeIn();
+        })
+
+        $(".lightbox-close").click(function () {
+            $(".lightbox").fadeOut();
+        });
+
+    })
+</script>

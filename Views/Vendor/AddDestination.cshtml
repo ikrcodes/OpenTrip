@@ -1,0 +1,67 @@
+﻿@model Tour_Travels.Models.Destinations
+@{
+    ViewBag.Title = "AddDestination";
+    Layout = "~/Views/Shared/VendorMaster.cshtml";
+}
+
+<div class="" style="">
+    <div class="row">
+        <div class="col-sm-2"></div>
+
+        <div class="col-sm-8 shadow-lg rounded-2" style="margin:2% auto;padding:0">
+            <div class="rounded-2" style="background-color:var(--bg-nav);color:white; padding:2%">
+                <h3 class="text-center">Add Destination Panel</h3>
+            </div>
+            <div style="padding:2%">
+                @using (Html.BeginForm("AddDestination", "Vendor", FormMethod.Post, new {enctype="multipart/form-data"}))
+                {
+                    <div class="row">
+                        <div class="col-6">
+                            <div>
+                                @Html.LabelFor(model => model.Destination_Name)
+                                @Html.TextBoxFor(model => model.Destination_Name, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Destination_Name, "", new { style = "color:red" })
+                            </div>
+                            <div>
+                                @Html.LabelFor(model => model.Price)
+                                @Html.TextBoxFor(model => model.Price, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Price, "", new { style = "color:red" })
+                            </div>
+                            <div>
+                                @Html.LabelFor(model => model.Destination_Duration)
+                                @Html.TextBoxFor(model => model.Destination_Duration, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Destination_Duration, "", new { style = "color:red" })
+                            </div>
+                            <div>
+                                @Html.LabelFor(model => model.Destination_Location)
+                                @Html.TextBoxFor(model => model.Destination_Location, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Destination_Location, "", new { style = "color:red" })
+                            </div>
+                            <div>
+                                @Html.LabelFor(model => model.Destination_State)
+                                @Html.TextBoxFor(model => model.Destination_State, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(model => model.Destination_State, "", new { style = "color:red" })
+                            </div>
+                            <div>
+                                @Html.LabelFor(model => model.Pic)
+                                @Html.TextBoxFor(model => model.Pic, new { @class = "form-control", type = "file" })
+                                @Html.ValidationMessageFor(model => model.Pic, "", new { style = "color:red" })
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            
+                                @Html.LabelFor(model => model.Description)
+                                @Html.TextAreaFor(model => model.Description, new { @class = "form-control", style = "height:90%" })
+                                @Html.ValidationMessageFor(model => model.Description, "", new { style = "color:red" })
+                           
+
+                        </div>
+                        <input type="submit" class="btn " style="width:96%; margin:10px auto" value="Add Destination" />
+                    </div>
+                    <h3>@ViewBag.msg</h3>
+                }
+            </div>
+        </div>
+        <div class="col-sm-2"></div>
+    </div>
+</div>

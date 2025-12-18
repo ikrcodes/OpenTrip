@@ -1,0 +1,177 @@
+﻿@model Tour_Travels.Models.Manager
+@{
+    ViewBag.Title = "Managers";
+    Layout = "~/Views/Shared/AdminMaster.cshtml";
+}
+@using Tour_Travels.Models;
+@using System.Data;
+@using System.Data.SqlClient;
+<style>
+
+    .am {
+        border: 2px solid #808080;
+        cursor: pointer;
+        width: 55px; /* Only icon visible */
+        overflow: hidden; /* Hide text initially */
+        position: absolute;
+        right: 5px;
+        top: 80px;
+        padding: 5px 10px;
+        transition: 0.4s ease;
+        white-space: nowrap; /* Prevent wrapping */
+    }
+
+        .am:hover {
+            width: 200px; /* Expand on hover */
+            background-color: #f0f0f0;
+        }
+
+        .am h5 {
+            opacity: 0; /* Text hidden */
+            margin-left: 5px;
+            transition: 0.4s ease;
+        }
+
+        .am:hover h5 {
+            opacity: 1; /* Fade-in text */
+        }
+</style>
+<div class="am d-flex align-items-center shadow-sm btn-cap rounded-pill gap-2">
+    <span class=" icon fa fa-plus-circle fa-2x text-muted rounded-circle" style=""></span>
+    <h5 class="mb-0" style="color:#808080;">Add Manager</h5>
+</div>
+
+
+<div class="row div">
+    <div class="col-sm-3"></div>
+    <div class="col-sm-6">
+        <div class="add-manager-form" style="box-shadow:0px 0px 8px gray; margin-bottom:50px">
+            <div class="" style="background:var(--bg-nav); color:white; padding:2%;">
+                <h3 class="text-center">Add Manager Panel</h3>
+            </div>
+            <div class="form" style="padding:2%">
+                @using (Html.BeginForm("Managers", "Admin", FormMethod.Post))
+                {
+                    <div class="row">
+                        <div class="col-6">
+                            @Html.LabelFor(model => model.Manager_Name)
+                            @Html.TextBoxFor(model => model.Manager_Name, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Manager_Name, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-6">
+                            @Html.LabelFor(model => model.Manager_Email)
+                            @Html.TextBoxFor(model => model.Manager_Email, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Manager_Email, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-6">
+                            @Html.LabelFor(model => model.Manager_Mobile)
+                            @Html.TextBoxFor(model => model.Manager_Mobile, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(model => model.Manager_Mobile, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-6">
+                            @Html.LabelFor(model => model.Manager_Password)
+                            @Html.TextBoxFor(model => model.Manager_Password, new { @class = "form-control", type = "password" })
+                            @Html.ValidationMessageFor(model => model.Manager_Password, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-6">
+                            @Html.LabelFor(model => model.Manager_Confirm_password)
+                            @Html.TextBoxFor(model => model.Manager_Confirm_password, new { @class = "form-control", type = "password" })
+                            @Html.ValidationMessageFor(model => model.Manager_Confirm_password, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-6">
+                            <br />
+                            <input type="submit" class="btn w-100" value="Add Manager" />
+                        </div>
+                        <h3>@ViewBag.msg</h3>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-3"></div>
+</div>
+<script>
+    $(document).ready(function () {
+        $(".div").hide();
+    // Step 2: Agar server ne bola form open rakho
+    @if (ViewBag.FormOpen == true)
+    {
+        <text>
+            $(".div").show();
+            $(".icon").removeClass("fa-plus-circle").addClass("fa-times-circle");
+        </text>
+    }
+
+    $(".am").click(function () {
+        if ($(".icon").hasClass("fa-plus-circle")) {
+            $(".div").fadeIn(300)
+            $(".icon").removeClass("fa-plus-circle").addClass("fa-times-circle");
+        }
+        else {
+            $(".div").fadeOut(300)
+            $(".icon").removeClass("fa-times-circle").addClass("fa-plus-circle");
+        }
+    });
+});
+
+</script>
+
+@*Show Managers detail here*@
+@{
+    DatabaseManager db = new DatabaseManager();
+    string qry = "select * from Managers where status='yes' order by mid desc";
+    DataTable dt = DatabaseManager.DisplayAllRecords(qry);
+}
+
+<h2 class="text-center" style="color: var(--bg-nav);">Display Managers Record</h2>
+<hr style="" />
+<table class="table table-responsive " style="">
+    <tr style="background:var(--bg-nav); color:var(--hover-color)">
+        <th>S. No.</th>
+        <th>Manager</th>
+        <th>Email id</th>
+        <th>Mobile No.</th>
+        <th>Password</th>
+        <th>Created At</th>
+        <th>Is Active</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+    @{
+        if (dt.Rows.Count > 0)
+        {
+            for (int i = 0; i < dt.Rows.Count; i++)
+            {
+                <tr> 
+                    <td>@dt.Rows[i]["mid"]</td>
+                    <td>@dt.Rows[i]["mname"]</td>
+                    <td>@dt.Rows[i]["memail"]</td>
+                    <td>@dt.Rows[i]["mmobile"]</td>
+                    <td>@dt.Rows[i]["password"]</td>
+                    <td>@dt.Rows[i]["mdate"]</td>
+                    <td>@dt.Rows[i]["status"]</td>
+
+                    <td class="text-center">
+                        <a class="text-info" href="/Admin/UpdateManager?mid=@dt.Rows[i]["mid"]">
+                            <span class="fa fa-edit"></span>
+                        </a>
+                    </td>
+
+                    <td class="text-center">
+                        <a class="text-danger" href="/Admin/DeleteManager?mid=@dt.Rows[i]["mid"]" onclick="return confirm('Do you really want to delete')">
+                            <span class="fa fa-trash-o"></span>
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr class="text-danger">
+                <td colspan="9" class="text-center">No Records Found</td>
+            </tr>
+        }
+    }
+
+
+</table>

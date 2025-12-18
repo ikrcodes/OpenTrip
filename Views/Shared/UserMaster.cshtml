@@ -1,0 +1,189 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="~/Content/Site.css" />
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-3.7.0.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+
+    <!-- Google Fonts (same as your site) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <style>
+        .btn {
+            padding: 5px 15px;
+            font-size: 18px;
+            font-weight: 600;
+            background-color: var(--hover-color);
+            color: var(--bg-nav);
+            border: 2px solid var(--hover-color);
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+            .btn:hover {
+                background-color: none;
+                border: 2px solid var(--hover-color);
+                color: var(--hover-color);
+            }
+        /* ✅ RESPONSIVE NAVBAR (Mobile) */
+@@media (max-width: 768px) {
+    nav {
+        /*                padding: 10px 4%;*/
+    }
+    /* logo + hamburger + remove flex spacing issue */
+    nav {
+        position: relative;
+    }
+        /* Hide desktop menu initially on mobile */
+        nav ul.menu {
+            position: fixed;
+            top: 0;
+            left: -260px; /* hide left side */
+            top: 54px;
+            width: 260px;
+            height: 100vh;
+            background: var(--bg-nav);
+            display: block;
+            gap: 15px;
+            transition: left 0.3s ease;
+            z-index: 999;
+        }
+            /* show menu when class 'show' added (slide in left → right) */
+            nav ul.menu.show {
+                left: 0;
+            }
+
+            nav ul.menu li {
+                width: 100%;
+            }
+
+                nav ul.menu li .nav-link {
+                    display: block;
+                    width: 100%;
+                    padding: 8px 0;
+                }
+    /* Hide login button from navbar right on mobile (optional) */
+    /* show hamburger button on mobile */
+    .menu-toggle {
+        display: inline-block;
+    }
+    /* align items: logo left, hamburger right */
+    nav {
+        display: flex;
+        justify-content: space-between;
+    }
+}
+/*footerdesign*/
+footer a {
+    margin: 10px 0;
+}
+
+@@media (max-width:768px) {
+    footer {
+        text-align: center;
+    }
+}
+
+    </style>
+</head>
+<body>
+    @*code for top navbar*@
+
+    <nav class="">
+        <div class="logo">
+            <h4><span class="fa fa-plane"></span> Tour n Travels</h4>
+        </div>
+
+
+
+        <ul class="menu ">
+            <li><a href="/" class="nav-link">Home</a></li>
+            <li><a href="/Home/Tours" class="nav-link">Tour Packages</a></li>
+            <li><a href="/Home/Destinations" class="nav-link">Destinations</a></li>
+            <li><a href="/Home/Gallery" class="nav-link">Gallery</a></li>
+            <li><a href="/Home/About" class="nav-link">About Us</a></li>
+            <li><a href="/Home/Story" class="nav-link">Story</a></li>
+            <li><a href="/Home/Contact" class="nav-link">Contact Us</a></li>
+        </ul>
+        <div class="d-flex gap-4" style="font-size:25px">
+            <a class="nav-link " href="/User/MyBookings"><span class="fa fa-shopping-bag "></span></a>
+            <a class="nav-link " href="/User/Profile"><span class="fa fa-user-circle-o "></span></a>
+        </div>
+        <!-- ✅ EXTRA: Hamburger Button (mobile) -->
+        <button class="menu-toggle">
+            <i class="fa fa-bars"></i>
+        </button>
+    </nav>
+    @*code for sidbar+right content*@
+    <div class="row">
+        <div class="col-1"></div>
+        <div class="col-10" style="margin:2% 0; ">
+            <div class="row" style="background:var(--bg-nav)">
+                <div class="col-2 text-center p-4" style="color:ghostwhite">
+                    <img src="@Url.Content("~/Content/ProfilePhoto/" + Session["pic"])"
+                         style="height:120px; width:120px; border:5px solid var(--hover-color); border-radius:50%" />
+
+                </div>
+                <div class="col-10 d-flex align-items-center" style="color:var(--hover-color)">
+                    <div style="margin-left:30px">
+                        <p class="my-1" style="font-size:30px">Welcome, <span>@Session["uname"]</span></p>
+                        <p class="my-1" style="font-size: 20px">@Session["uid"]</p>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-3 menu" style="background:whitesmoke">
+                    <p class="list-unstyled"><a class="nav-link" href=""><i class="fa fa-user-circle-o mx-2"></i>My Profile</a></p>
+                    <p class="list-unstyled"><a class="nav-link" href="/User/Bookings"><i class="fa fa-ticket mx-2"></i>My Bookings</a></p>
+                    <p class="list-unstyled"><a class="nav-link" href="/Home/Contact"><i class="fa fa-support mx-2"></i>Support</a></p>
+                    <p class="list-unstyled"><a class="nav-link" href="/User/RateUs"><i class="fa fa-star mx-2"></i>Reviews & Ratings</a></p>
+                    <p class="list-unstyled"><a class="nav-link" href=""><i class="fa fa-bell-o mx-2"></i>Notifications</a></p>
+                    <p class="list-unstyled"><a class="nav-link" href="/User/ChangePassword"><i class="fa fa-key mx-2"></i>Change Password</a></p>
+                    <hr />
+                    <p class="list-unstyled"><a class="nav-link" href="/Home/Logout"><i class="fa fa-sign-out mx-2"></i>Logout</a></p>
+
+                </div>
+                <!-- ✅ jQuery Code for Hamburger + Slide Menu -->
+                <script>
+                    $(document).ready(function () {
+                        $(".menu-toggle").on("click", function () {
+                            $(".menu").toggleClass("show");
+
+                            // icon change: bars <-> times
+                            $(this).find("i").toggleClass("fa-bars fa-times");
+                        });
+
+                        // jab menu link pe click ho, mobile me menu band ho jaye
+                        $(".menu a").on("click", function () {
+                            if ($(window).width() <= 768) {
+                                $(".menu").removeClass("show");
+                                $(".menu-toggle i").removeClass("fa-times").addClass("fa-bars");
+                            }
+                        });
+
+                        // window resize hone par safety: desktop pe menu visible & icon reset
+                        $(window).on("resize", function () {
+                            if ($(this).width() > 768) {
+                                $(".menu").removeClass("show");
+                                $(".menu-toggle i").removeClass("fa-times").addClass("fa-bars");
+                            }
+                        });
+                    });
+                </script>
+                <main class="user-content col-9" style="background-color:white">
+                    @RenderBody()
+                </main>
+            </div>
+        </div>
+        <div class="col-1"></div>
+    </div>
+
+
+</body>
+</html>

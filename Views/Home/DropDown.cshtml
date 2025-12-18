@@ -1,0 +1,76 @@
+﻿
+@{
+    ViewBag.Title = "DropDown";
+    Layout = "~/Views/Shared/GeneralMaster.cshtml";
+}
+@using Tour_Travels.Models;
+@using System.Data.SqlClient;
+@using System.Data;
+
+<div class="row">
+    <div class="col-4"></div>
+    <div class="col-4 shadow-sm" style="margin:4% 0; padding:4%">
+        Countries
+        <select class="form-select" id="ddlCountry" name="Country">
+            <option value="">--Select Country--</option>
+            @{
+                string cmd = "select * from country";
+                DataTable dt = DatabaseManager.DisplayAllRecords(cmd);
+                if (dt.Rows.Count > 0)
+                {
+                    for (int i = 0; i < dt.Rows.Count; i++)
+                    {
+                        <option value="@dt.Rows[i]["cid"]">@dt.Rows[i]["cname"]</option>
+                    }
+                }
+                else
+                {
+                    <option>No Record found</option>
+                }
+
+            }
+
+        </select>
+
+        States
+        <select class="form-select" id="ddlState">
+            <option value="">--Select States--</option>
+        </select>
+        Cities
+        <select class="form-select" id="ddlCity">
+            <option value="">--Select City--</option>
+        </select>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function () {
+        $("#ddlCountry").change(function () {
+            var country = $("#ddlCountry").val();
+            $.ajax({
+                type: "POST",
+                url: "/Home/DropDownState/",
+                data: { Country: country },
+                success: function (data) {
+                    $("#ddlState").empty();
+                    $("#ddlState").html('<option value="">--Select State--</option>' + data);
+                    $("#ddlState").append(data);
+                }
+            })
+        })
+        //code for display city based on state
+        $("#ddlState").change(function () {
+            var state = $("#ddlState").val();
+            $.ajax({
+                type: "POST",
+                url: "/Home/DropDownCity/",
+                data: { State: state },
+                success: function (data) {
+                    $("#ddlCity").empty();
+                    $("#ddlCity").html('<option value="">--Select City--</option>' + data);
+                    $("#ddlCity").append(data);
+                }
+            })
+        })
+    })
+</script>

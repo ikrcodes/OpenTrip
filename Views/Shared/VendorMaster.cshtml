@@ -1,0 +1,341 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-3.7.0.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+
+    <!-- Google Fonts (same as your site) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+           
+        }
+        
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: "Montserrat", sans-serif;
+        }
+
+        :root {
+            --bg-nav: #1f4d43;
+            --primary-color: #4B9CD3; /* user zone buttons, links */
+            --hover-color: #F9A826; /* hover / highlight */
+            --bg-page: #FFF7E9; /* light background */
+            --bg-sidebar: #0A1A2F; /* dark sidebar */
+            --text-light: #ffffff;
+        }
+
+        .btn {
+            padding: 5px 15px;
+            font-size: 18px;
+            font-weight: 600;
+            background-color: var(--hover-color);
+            color: var(--bg-nav);
+            border: 2px solid var(--hover-color);
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+            .btn:hover {
+                background-color: none;
+                border: 2px solid var(--hover-color);
+                color: var(--hover-color);
+            }
+
+        /* TOP NAVBAR (User Zone) */
+        nav.user-nav {
+            background: var(--bg-nav);
+            color: var(--text-light);
+            padding: 10px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .user-nav .logo h4 {
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .user-nav .logo span {
+            margin-right: 5px;
+            color: var(--hover-color);
+        }
+
+        .user-nav-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+            .user-nav-right .username {
+                font-size: 14px;
+            }
+
+            .user-nav-right .logout-link {
+                color: var(--text-light);
+                text-decoration: none;
+                font-size: 14px;
+            }
+
+                .user-nav-right .logout-link:hover {
+                    color: var(--hover-color);
+                }
+
+        /* Sidebar Toggle Button (for mobile) */
+        .sidebar-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 22px;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+            .sidebar-toggle:focus {
+                outline: none;
+            }
+
+        /* MAIN LAYOUT: sidebar + content */
+        .user-layout {
+            display: flex;
+            min-height: calc(100vh - 60px); /* 60px approx nav height */
+        }
+
+        /* SIDEBAR */
+        .user-sidebar {
+            width: 250px;
+            background: var(--bg-sidebar);
+            color: var(--text-light);
+            flex-shrink: 0;
+            padding: 20px 15px;
+        }
+
+            .user-sidebar h5 {
+                font-size: 16px;
+                margin-bottom: 15px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                color: var(--hover-color);
+            }
+
+            .user-sidebar ul {
+                list-style: none;
+            }
+
+                .user-sidebar ul li {
+                    margin-bottom: 8px;
+                }
+
+                    .user-sidebar ul li a {
+                        display: block;
+                        padding: 8px 10px;
+                        border-radius: 5px;
+                        color: var(--text-light);
+                        text-decoration: none;
+                        font-size: 14px;
+                    }
+
+                        .user-sidebar ul li a i {
+                            margin-right: 8px;
+                            width: 18px;
+                            text-align: center;
+                        }
+
+                        .user-sidebar ul li a:hover,
+                        .user-sidebar ul li a.active {
+                            background: rgba(249, 168, 38, 0.12);
+                            color: var(--hover-color);
+                        }
+
+        /* CONTENT AREA (RenderBody yaha aayega) */
+        .user-content {
+            flex: 1;
+            padding: 20px;
+            background: var(--bg-page);
+            min-width: 0; /* flexbox overflow issue fix */
+        }
+
+        /* Example content styles (optional) */
+        .user-content-header {
+            margin-bottom: 20px;
+        }
+
+        /* RESPONSIVE: MOBILE VIEW */
+        @@media (max-width: 992px) {
+            .user-layout {
+                position: relative;
+            }
+
+            .user-sidebar {
+                position: fixed;
+                top: 60px; /* nav ke niche */
+                left: -260px;
+                height: calc(100vh - 60px);
+                z-index: 999;
+                transition: left 0.3s ease;
+            }
+
+                .user-sidebar.open {
+                    left: 0;
+                }
+
+            .user-content {
+                padding: 15px;
+            }
+
+            .sidebar-toggle {
+                display: inline-block;
+            }
+        }
+
+        @@media (max-width: 576px) {
+            .user-nav {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP NAV -->
+    <nav class="user-nav position-sticky top-0 " style="">
+        <div class="logo">
+            <h4><span class="fa fa-plane"></span> Tour n Travels - Vendor</h4>
+        </div>
+
+        <div class="user-nav-right">
+
+            <span class="username">
+                @* Example: show logged in username *@
+                @User.Identity.Name
+            </span>
+
+            <a href="~/Home/Logout" class="logout-link">
+                <i class="fa fa-sign-out"></i> Logout
+            </a>
+
+            <!-- Sidebar toggle for mobile -->
+            <button class="sidebar-toggle" type="button">
+                <i class="fa fa-bars"></i>
+            </button>
+
+        </div>
+    </nav>
+
+    <!-- MAIN WRAPPER: SIDEBAR + BODY CONTENT -->
+    <div class="user-layout">
+        <!-- LEFT SIDEBAR (Always outside RenderBody) -->
+        <aside class="user-sidebar " >
+            <h5>My Account</h5>
+            <ul>
+                <li>
+                    <a href="~/Vendor/Dashboard" class="active">
+                        <i class="fa fa-tachometer"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="~/Vendor/Profile">
+                        <i class="fa fa-user"></i> My Profile
+                    </a>
+                </li>
+                <li>
+                    <a href="~/Vendor/AddDestination">
+                        <i class="fa fa-location-arrow"></i> Add Destination
+                    </a>
+                </li>
+                <li>
+                    <a href="~/Vendor/ViewDestination">
+                        <i class="fa fa-location-arrow"></i> View Destination
+                    </a>
+                </li>
+                <li>
+                    <a href="~/Vendor/Add_Hotel">
+                        <i class="fa fa-building-o"></i> Add Hotel
+                    </a>
+                </li>
+                <li>
+                    <a href="~/Vendor/AddGallery">
+                        <i class="fa fa-image"></i> Add Gallery Photos
+                    </a>
+                </li>
+                <li>
+                    <a href="~/Vendor/View_Feedback">
+                        <i class="fa fa-feed"></i> View Feedback
+                    </a>
+                </li>
+                <li>
+                    <a href="~/Vendor/View_Complaints">
+                        <i class="fa fa-comments"></i> View Complaints
+                    </a>
+                </li>
+                <li>
+                    <a href="~/Vendor/Support">
+                        <i class="fa fa-life-ring"></i> Support / Help
+                    </a>
+                </li>
+                <li>
+                    <a href="~/Vendor/Change_Password">
+                        <i class="fa fa-key"></i> Change Password
+                    </a>
+                </li>
+                <li>
+                    <a href="~/Home/Logout">
+                        <i class="fa fa-sign-out"></i> Logout
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- RIGHT CONTENT AREA (RenderBody is safe here) -->
+        <main class="user-content">
+            <div class="user-content-header">
+                <h2>@ViewBag.PageTitle</h2>
+                @* Optional breadcrumb etc *@
+            </div>
+
+            @RenderBody()
+        </main>
+    </div>
+
+    <script>
+        $(document).ready(function () {
+
+            // Sidebar open/close on mobile
+            $(".sidebar-toggle").on("click", function () {
+                $(".user-sidebar").toggleClass("open");
+                $(this).find("i").toggleClass("fa-bars fa-times");
+            });
+
+            // Close sidebar when clicking any menu link on small screens
+            $(".user-sidebar a").on("click", function () {
+                if ($(window).width() <= 992) {
+                    $(".user-sidebar").removeClass("open");
+                    $(".sidebar-toggle i").removeClass("fa-times").addClass("fa-bars");
+                }
+            });
+
+            // On resize: reset sidebar state for desktop
+            $(window).on("resize", function () {
+                if ($(this).width() > 992) {
+                    $(".user-sidebar").removeClass("open");
+                    $(".sidebar-toggle i").removeClass("fa-times").addClass("fa-bars");
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+﻿@model Tour_Travels.Models.Vendor
+@{
+    ViewBag.Title = "Add_Vendor";
+    Layout = "~/Views/Shared/ManagerMaster.cshtml";
+}
+
+<div class="col-2"></div>
+<div class="col-8" style="box-shadow : 0px 0px 10px ; padding:2%;margin:auto;margin-top:15px;background-color:paleturquoise">
+    <h2 class=" text-center" style=" padding:1% ;color:red;background-color:seagreen">
+        Add Vandor Details
+    </h2>
+    <hr style="height:5px;background-color:gray;" />
+    @using (Html.BeginForm("Add_Vendor", "Manager", FormMethod.Post))
+    {
+        <div class="row">
+            <div class="col-6">
+                @Html.LabelFor(model => model.Vendor_Name)
+                @Html.TextBoxFor(model => model.Vendor_Name, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Vendor_Name, "", new { style = "color:red" })
+
+
+                @Html.LabelFor(model => model.Vendor_Email)
+                @Html.TextBoxFor(model => model.Vendor_Email, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Vendor_Email, "", new { style = "color:red" })
+
+
+                @Html.LabelFor(model => model.Vendor_Mobile)
+                @Html.TextBoxFor(model => model.Vendor_Mobile, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Vendor_Mobile, "", new { style = "color:red" })
+
+
+                @Html.LabelFor(model => model.Vendor_Password)
+                @Html.TextBoxFor(model => model.Vendor_Password, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Vendor_Password, "", new { style = "color:red" })
+
+            </div>
+            <div class="col-6">
+                @Html.LabelFor(model => model.Vendor_Location)
+                @Html.TextBoxFor(model => model.Vendor_Location, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Vendor_Location, "", new { style = "color:red" })
+
+
+                @Html.LabelFor(model => model.Vendor_adhar)
+                @Html.TextBoxFor(model => model.Vendor_adhar, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Vendor_adhar, "", new { style = "color:red" })
+
+
+                @Html.LabelFor(model => model.Vendor_Confirm_password)
+                @Html.TextBoxFor(model => model.Vendor_Confirm_password, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Vendor_Confirm_password, "", new { style = "color:red" })
+
+                <br />
+                <input type="submit" value="Add Vendor" class="form-control btn btn-info" />
+                <br />
+
+            </div>
+            <h3>@ViewBag.msg</h3>
+        </div>
+    }
+</div>
+
+<br />
+<br />
+<div class="col-2"></div>
+
+<div class="row">
+    <div class="col-2"></div>
+    <div class="col-8">
+        @Html.Raw(ViewBag.show)
+    </div>
+    <div class="col-2"></div>
+</div>
+

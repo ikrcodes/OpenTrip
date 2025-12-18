@@ -1,0 +1,99 @@
+﻿
+@{
+    ViewBag.Title = "DropDownApi";
+    Layout = "~/Views/Shared/GeneralMaster.cshtml";
+}
+
+<div class="row">
+    <div class="col-4"></div>
+    <div class="col-4 shadow-sm" style="margin:4% 0; padding:4%">
+        <h4>Bind Country, State, City from Free API</h4>
+
+        <label>Country</label>
+        <select id="ddlCountry" class="form-select">
+            <option value="">--Select Country--</option>
+        </select>
+
+        <br />
+        <label>State</label>
+        <select id="ddlState" class="form-select">
+            <option value="">--Select State--</option>
+        </select>
+
+        <br />
+        <label>City</label>
+        <select id="ddlCity" class="form-select">
+            <option value="">--Select City--</option>
+        </select>
+    </div>
+</div>
+
+    <script>
+    $(document).ready(function () {
+
+        // 1) Page load par countries laao
+        $.ajax({
+            type: "GET",
+            url: "/Home/GetCountries",
+            success: function (data) {
+                $("#ddlCountry").html('<option value="">--Select Country--</option>');
+                $.each(data, function (i, item) {
+                    $("#ddlCountry").append('<option value="' + item + '">' + item + '</option>');
+                });
+            },
+            error: function () {
+                alert("Error loading countries");
+            }
+        });
+
+        // 2) Country change → States laao
+        $("#ddlCountry").change(function () {
+            var country = $(this).val();
+            $("#ddlState").html('<option value="">--Select State--</option>');
+            $("#ddlCity").html('<option value="">--Select City--</option>');
+
+            if (country === "") return;
+
+            $.ajax({
+                type: "POST",
+                url: "/Home/GetStates",
+                data: { country: country },
+                success: function (data) {
+                    $("#ddlState").html('<option value="">--Select State--</option>');
+                    $.each(data, function (i, item) {
+                        $("#ddlState").append('<option value="' + item + '">' + item + '</option>');
+                    });
+                },
+                error: function () {
+                    alert("Error loading states");
+                }
+            });
+        });
+
+        // 3) State change → Cities laao
+        $("#ddlState").change(function () {
+            var country = $("#ddlCountry").val();
+            var state = $(this).val();
+            $("#ddlCity").html('<option value="">--Select City--</option>');
+
+            if (state === "") return;
+
+            $.ajax({
+                type: "POST",
+                url: "/Home/GetCities",
+                data: { country: country, state: state },
+                success: function (data) {
+                    $("#ddlCity").html('<option value="">--Select City--</option>');
+                    $.each(data, function (i, item) {
+                        $("#ddlCity").append('<option value="' + item + '">' + item + '</option>');
+                    });
+                },
+                error: function () {
+                    alert("Error loading cities");
+                }
+            });
+        });
+
+    });
+    </script>
+

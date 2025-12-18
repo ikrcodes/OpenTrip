@@ -1,0 +1,89 @@
+﻿
+@{
+    ViewBag.Title = "Vendor Dashboard";
+    Layout = "~/Views/Shared/VendorMaster.cshtml";
+}
+
+<style>
+    .v-card {
+        border-radius: 16px;
+        transition: 0.3s ease-in-out;
+        cursor: pointer;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .v-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+    .v-icon {
+        position: absolute;
+        right: 15px;
+        bottom: 10px;
+        font-size: 48px;
+        opacity: 0.25;
+    }
+
+    .v-card h2 {
+        font-weight: 700;
+    }
+</style>
+
+<div class="container-fluid mt-4">
+
+    <h3 class="fw-bold mb-4 text-dark">
+        <i class="fa fa-user-circle me-2"></i> Vendor Dashboard
+    </h3>
+
+    <div class="row g-4">
+
+        <!-- My Destinations -->
+        <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="card v-card bg-primary text-white p-4">
+                <h6>My Destinations</h6>
+                <h2>@ViewBag.CountDestinations</h2>
+                <i class="fa fa-map-marker-alt v-icon"></i>
+            </div>
+        </div>
+
+        <!-- My Hotels -->
+        <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="card v-card bg-success text-white p-4">
+                <h6>My Hotels</h6>
+                <h2>@ViewBag.CountHotels</h2>
+                <i class="fa fa-hotel v-icon"></i>
+            </div>
+        </div>
+
+        <!-- My Bookings -->
+        <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="card v-card bg-warning text-dark p-4">
+                <h6>Total Bookings</h6>
+                <h2>@ViewBag.CountBookings</h2>
+                <i class="fa fa-calendar-check v-icon"></i>
+            </div>
+        </div>
+
+        <!-- Queries / Complaints -->
+        <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="card v-card bg-danger text-white p-4">
+                <h6>Customer Queries</h6>
+                <h2>@ViewBag.CountQueries</h2>
+                <i class="fa fa-comments v-icon"></i>
+            </div>
+        </div>
+
+        <!-- My gallery Photos -->
+        <div class="col-xl-3 col-md-4 col-sm-6">
+            <div class="card v-card bg-info text-white p-4">
+                <h6>My Photos</h6>
+                <h2>@ViewBag.CountPhotos</h2>
+                <i class="fa fa-picture-o v-icon"></i>
+            </div>
+        </div>
+
+    </div>
+
+</div>
